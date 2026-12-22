@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syed M. Abubakar · localghost-127</title>
+<meta name="description" content="Syed M. Abubakar maps land and water in Pakistan from satellite radar, and checks how far the maps can be trusted.">
+<link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="term">
+  <header class="bar">
+    <span class="host">syed@<b>localghost-127</b>:~</span>
+    <nav><a href="#work">~/work</a><a href="#writing">~/writing</a><a href="#contact">contact</a></nav>
+  </header>
+
+  <p class="cmd"><b>~ $</b> <span class="typed" data-type="whoami">whoami</span></p>
+  <section class="hero reveal">
+    <div>
+      <h1>Syed M. Abubakar</h1>
+      <p class="lede">I map land and water in Pakistan from satellite radar, and I check how far the maps can be trusted.</p>
+      <dl class="stat">
+        <dt>based</dt><dd>Islamabad, Pakistan</dd>
+        <dt>works in</dt><dd>Earth Engine, Python, PyTorch, web apps</dd>
+        <dt>open to</dt><dd>remote and contract work, research roles</dd>
+      </dl>
+    </div>
+    <figure class="portrait" style="margin:0">
+      <canvas id="dots" width="380" height="380" role="img" aria-label="Portrait of Syed M. Abubakar drawn in dots"></canvas>
+    </figure>
+  </section>
+
+  <p class="cmd"><b>~ $</b> <span class="typed" data-type="gee run flood_2022_sindh.js --pass 30aug">gee run flood_2022_sindh.js --pass 30aug</span></p>
+  <section class="pass reveal" aria-label="Flood map of Dadu district, 2022">
+    <div class="viewer">
+      <div class="titlebar"><i></i><i></i><i></i><span>dadu_flood_30aug_10sep_2022.png</span></div>
+      <div class="scene" id="scene">
+        <img class="base" src="assets/img/flood_map.jpg" alt="">
+        <img class="wet" src="assets/img/flood_map.jpg" alt="Sentinel-1 radar map of Dadu district, Sindh, with the 2022 flood water in cyan around Manchar Lake">
+        <div class="scanline" aria-hidden="true"></div>
+        <svg class="sat" viewBox="0 0 64 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+          <rect x="24" y="9" width="12" height="10"/>
+          <rect x="2" y="11" width="20" height="6"/><path d="M7 11v6M12 11v6M17 11v6"/>
+          <rect x="38" y="4" width="24" height="5" stroke="#38c5ec"/><path d="M36 13h2M30 19v6M26 25h8"/>
+        </svg>
+      </div>
+    </div>
+    <div class="log">
+      <div>
+        <div class="row"><span>sensor</span><span>Sentinel-1, C-band radar</span></div>
+        <div class="row"><span>method</span><span>change detection, &minus;3 dB</span></div>
+        <div class="row"><span>window</span><span>30 Aug &ndash; 10 Sep 2022</span></div>
+        <div class="row"><span>place</span><span>Dadu district, Sindh</span></div>
+      </div>
+      <figure class="spark" aria-label="Flooded area every 12 days, July to December 2022: peaked at 3,863 km² in the 30 Aug window, 967 km² still flooded in mid-December" style="margin:0">
+        <svg viewBox="-6 0 312 124" aria-hidden="true">
+          <path class="area" d="M0,98.9 21.4,95 42.9,79.3 64.3,81 85.7,74.7 107.1,13.1 128.6,14.8 150,39 171.4,48.9 192.9,54.8 214.3,59 235.7,64.9 257.1,69 278.6,74.5 300,78.2 300,100 0,100Z"/>
+          <path class="line" pathLength="1" d="M0,98.9 21.4,95 42.9,79.3 64.3,81 85.7,74.7 107.1,13.1 128.6,14.8 150,39 171.4,48.9 192.9,54.8 214.3,59 235.7,64.9 257.1,69 278.6,74.5 300,78.2"/>
+          <line x1="0" y1="100" x2="300" y2="100" class="axis"/>
+          <circle cx="107.1" cy="13.1" r="3.4" class="here"/>
+          <text x="114" y="11" class="lbl">this pass</text>
+          <text x="0" y="118" class="tick">Jul</text><text x="107" y="118" class="tick" text-anchor="middle">30 Aug</text><text x="300" y="118" class="tick" text-anchor="end">Dec</text>
+        </svg>
+        <figcaption>flooded area every 12 days, Jul&ndash;Dec 2022</figcaption>
+      </figure>
+
+      <div>
+        <div class="dim">flooded area, 18,500 km² study area</div>
+        <div class="big"><span id="km">3,863</span> km²</div>
+        <p class="note">Radar sees through monsoon cloud. Cyan is water that wasn't there in May.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="cmd" id="work"><b>~ $</b> <span class="typed" data-type="ls -l work/">ls -l work/</span></p>
+  <div class="ls reveal">
+    <a class="entry" href="projects/sindh-floods-2022/">
+      <span class="perm">drwxr-xr-x</span><img class="thumb" src="assets/img/thumb_flood.jpg" alt="">
+      <span><span class="name">sindh-floods-2022/</span><span class="desc">Change detection vs a U-Net, scored against the UN's expert flood map, then traced to why global flood models fail in Pakistan.</span></span>
+      <span class="size">IoU 0.82</span></a>
+    <a class="entry" href="projects/mountain-lakes-2019-2025/">
+      <span class="perm">drwxr-xr-x</span><img class="thumb" src="assets/img/thumb_lakes.jpg" alt="">
+      <span><span class="name">mountain-lakes-2019-2025/</span><span class="desc">2,689 lakes above 2,500 m over seven summers, with a trend test that doesn't fool itself. Mostly no.</span></span>
+      <span class="size">7 of 363</span></a>
+    <div class="entry locked">
+      <span class="perm">drwx------</span><img class="thumb" src="assets/img/thumb_labels.jpg" alt="" style="opacity:.5">
+      <span><span class="name">sindh-flood-labels/</span><span class="desc">93 hand-labelled radar chips from the landscapes where flood models fail. Not public yet.</span></span>
+      <span class="size dim">wip</span></div>
+  </div>
+
+  <p class="cmd"><b>~ $</b> <span class="typed" data-type="cat other-work.txt">cat other-work.txt</span></p>
+  <ul class="list reveal">
+    <li><b>Omnify X Technologies</b>, co-founder: portals and web apps for clients in the UK, US, Australia and Europe</li>
+    <li><b>Maktaba Project</b>, co-founder: the largest online Urdu library, 100,000+ texts</li>
+    <li><b>Voltaire</b>, founder: robotics and computer-science workshops for underprivileged children</li>
+  </ul>
+
+  <p class="cmd" id="writing"><b>~ $</b> <span class="typed" data-type="cat writing.txt teaching.txt">cat writing.txt teaching.txt</span></p>
+  <ul class="list reveal">
+    <li><b>Editor</b>, The Forward Review: essays, reporting and poetry on Pakistan</li>
+    <li><b>Writer</b>, Naked Punch Review</li>
+    <li><b>SAT and A-Level maths</b>: 100+ students, 20+ scored 1500 or above</li>
+  </ul>
+
+  <p class="cmd" id="contact"><b>~ $</b> <span class="typed" data-type="mail syed">mail syed</span></p>
+  <p class="out reveal">Have a land or water question? Write to <a href="mailto:syedmabubakar0@gmail.com">syedmabubakar0@gmail.com</a>, or find me on <a href="https://github.com/localghost-127">GitHub</a> and <a href="https://linkedin.com/in/syed-m-abubakar">LinkedIn</a>.</p>
+  <p class="cmd"><b>~ $</b> <span class="cursor" aria-hidden="true"></span></p>
+
+  <footer class="foot"><span>Syed M. Abubakar</span><span>maps contain modified Copernicus Sentinel data</span></footer>
+</div>
+<script src="assets/dots.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

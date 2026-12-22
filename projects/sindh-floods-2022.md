@@ -1,6 +1,6 @@
 ---
 layout: default
-class: case
+
 title: "Mapping the 2022 Sindh floods from radar"
 permalink: /projects/sindh-floods-2022/
 ---

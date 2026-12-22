@@ -1,6 +1,6 @@
 ---
 layout: default
-class: case
+
 title: "Are northern Pakistan's mountain lakes growing?"
 permalink: /projects/mountain-lakes-2019-2025/
 ---
