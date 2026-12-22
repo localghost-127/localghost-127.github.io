@@ -10,28 +10,41 @@
   }
   var cmds = Array.prototype.slice.call(document.querySelectorAll('.cmd'));
   function showAll(cmd) { outputsAfter(cmd).forEach(function (e) { e.classList.add('on'); }); }
-  if (!hasIO) {
+  if (false) {
     cmds.forEach(showAll);
   } else {
     cmds.forEach(function (cmd) {
       var t = cmd.querySelector('.typed');
       if (t) { t.dataset.full = t.textContent; t.textContent = ''; }
     });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        io.unobserve(en.target);
-        var cmd = en.target, t = cmd.querySelector('.typed');
-        if (!t) { showAll(cmd); return; }
-        var full = t.dataset.full, i = 0;
-        (function step() {
-          i++; t.textContent = full.slice(0, i);
-          if (i < full.length) setTimeout(step, 22 + Math.random() * 30);
-          else setTimeout(function () { showAll(cmd); }, 140);
-        })();
+    var pending = cmds.slice();
+    function run(cmd, instant) {
+      var t = cmd.querySelector('.typed');
+      if (!t || instant) { if (t) t.textContent = t.dataset.full; showAll(cmd); return; }
+      var full = t.dataset.full, i = 0;
+      (function step() {
+        i++; t.textContent = full.slice(0, i);
+        if (i < full.length) setTimeout(step, 22 + Math.random() * 30);
+        else setTimeout(function () { showAll(cmd); }, 140);
+      })();
+    }
+    var ticking = false;
+    function check() {
+      ticking = false;
+      var vh = window.innerHeight;
+      pending = pending.filter(function (cmd) {
+        var r = cmd.getBoundingClientRect();
+        if (r.bottom < 0) { run(cmd, true); return false; }      // jumped past it: show at once
+        if (r.top < vh * 0.94) { run(cmd, false); return false; } // on screen: type it
+        return true;
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    cmds.forEach(function (c) { io.observe(c); });
+      if (!pending.length) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('hashchange', onScroll);
+    check();
   }
 
   /* ---------- dot portrait ---------- */
