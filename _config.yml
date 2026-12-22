@@ -1,0 +1,8 @@
+title: Syed M. Abubakar
+description: Remote sensing, machine learning and web development, with a focus on land and water in Pakistan.
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+exclude:
+  - README.md
