@@ -10,7 +10,7 @@
   }
   var cmds = Array.prototype.slice.call(document.querySelectorAll('.cmd'));
   function showAll(cmd) { outputsAfter(cmd).forEach(function (e) { e.classList.add('on'); }); }
-  if (reduce || !hasIO) {
+  if (!hasIO) {
     cmds.forEach(showAll);
   } else {
     cmds.forEach(function (cmd) {
@@ -52,28 +52,28 @@
       for (var n = 0; n < dots.length; n++) {
         var d = dots[n], hx = (d.i + 0.5) * cell, hy = (d.j + 0.5) * cell;
         var dist = Math.hypot(hx - c, hy - c) / c;
-        var p = reduce ? 1 : ease((el - 0.15 - dist * 0.7 - d.sx * 0.35) / 1.1);
-        var x = hx + (d.sx * size - hx) * (1 - p), y = hy + (d.sy * size - hy) * (1 - p);
-        if (!reduce) {
+        var p = ease((el - 0.15 - dist * 0.7 - d.sx * 0.35) / 1.1);
+        var x = reduce ? hx : hx + (d.sx * size - hx) * (1 - p), y = reduce ? hy : hy + (d.sy * size - hy) * (1 - p);
+        if (true) {
           var mx = hx - mouse.x, my = hy - mouse.y, md = Math.hypot(mx, my), R = size * 0.16, tx = 0, ty = 0;
           if (md < R && md > 0.01) { var f = (1 - md / R) * size * 0.07; tx = mx / md * f; ty = my / md * f; }
           d.ox += (tx - d.ox) * 0.12; d.oy += (ty - d.oy) * 0.12; x += d.ox; y += d.oy;
         }
         var a = Math.atan2(hy - c, hx - c); if (a < 0) a += Math.PI * 2;
         var lag = sweep - a; if (lag < 0) lag += Math.PI * 2;
-        var glow = reduce || p < 1 ? 0 : 0.55 * Math.max(0, 1 - lag / 0.7);
+        var glow = p < 1 ? 0 : 0.55 * Math.max(0, 1 - lag / 0.7);
         var col = [0, 1, 2].map(function (q) { return Math.round(ink[q] + (flood[q] - ink[q]) * glow); });
         ctx.fillStyle = 'rgb(' + col.join(',') + ')';
-        ctx.globalAlpha = 0.35 + 0.65 * Math.min(1, p * 1.4);
+        ctx.globalAlpha = reduce ? p : 0.35 + 0.65 * Math.min(1, p * 1.4);
         var r = Math.max(0.35, d.v * cell * 0.56 * (1 + glow * 0.25));
         ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
     function loop(now) { if (!running) return; draw(now); requestAnimationFrame(loop); }
-    function setRunning(on) { if (reduce) { draw(performance.now()); return; } if (on && !running) { running = true; requestAnimationFrame(loop); } else if (!on) running = false; }
+    function setRunning(on) { if (on && !running) { running = true; requestAnimationFrame(loop); } else if (!on) running = false; }
     resize();
-    window.addEventListener('resize', function () { resize(); if (reduce || !running) draw(performance.now()); });
+    window.addEventListener('resize', function () { resize(); if (!running) draw(performance.now()); });
     cv.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
     cv.addEventListener('pointerleave', function () { mouse.x = mouse.y = -1e4; });
     if (hasIO) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; setRunning(visible); }).observe(cv);
@@ -83,8 +83,8 @@
 
   /* ---------- satellite pass over the flood map ---------- */
   var scene = document.getElementById('scene'), km = document.getElementById('km');
-  if (scene && !reduce) {
-    var TOTAL = 3863, passMs = 4800, holdMs = 4200, t0 = null, active = false;
+  if (scene) {
+    var TOTAL = 3863, passMs = reduce ? 7000 : 4800, holdMs = reduce ? 6000 : 4200, t0 = null, active = false;
     function fmt(v) { return Math.round(v).toLocaleString('en-US'); }
     function frame(now) {
       if (!active) return;

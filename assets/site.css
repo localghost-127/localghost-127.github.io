@@ -128,5 +128,4 @@ a.entry:hover .thumb{filter:none;border-color:var(--flood)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.cursor{animation:none}
-  .js .reveal{opacity:1;transition:none}
 }
