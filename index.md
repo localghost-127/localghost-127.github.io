@@ -25,7 +25,7 @@ available for remote and contract work.</p>
 </div>
 
 <div class="card linked">
-  <h3><a href="https://github.com/localghost-127/sindh-flood-mapping-2022/blob/main/notes/stage3.md">High-mountain lakes of northern Pakistan, 2019–2025</a></h3>
+  <h3><a href="{{ '/projects/mountain-lakes-2019-2025/' | relative_url }}">Are northern Pakistan's mountain lakes growing?</a></h3>
   <p>Sentinel-2 water mapping for 2,689 lakes above 2,500 m in a box over northern Pakistan, with trend tests corrected for testing hundreds of
   lakes at once.</p>
   <p class="stat">No overall trend · 7 lakes growing steadily</p>
