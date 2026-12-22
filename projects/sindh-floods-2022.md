@@ -1,14 +1,19 @@
 ---
 layout: default
-
 title: "Mapping the 2022 Sindh floods from radar"
+description: "Change detection vs a U-Net for the 2022 Sindh floods, checked against the UN's expert flood map, and why global flood models fail in Pakistan."
 permalink: /projects/sindh-floods-2022/
+thumb: /assets/img/thumb_flood.jpg
+stats:
+  - [peak flooded area, "3,863 km²"]
+  - [U-Net vs UN map, "IoU 0.82, recall 94%"]
+  - [people in flood water at the peak, "~1.2 million"]
+  - [still flooded in late December, "967 km²"]
+stack: Sentinel-1 · Google Earth Engine · PyTorch · WorldPop
+repo: https://github.com/localghost-127/sindh-flood-mapping-2022
+next_title: mountain-lakes-2019-2025/
+next_url: /projects/mountain-lakes-2019-2025/
 ---
-
-# Mapping the 2022 Sindh floods from radar, and finding where the models fail
-
-*Sentinel-1 flood mapping of Dadu district, Sindh, July–December 2022 · Google Earth Engine, PyTorch*
-*[Code and data on GitHub](https://github.com/localghost-127/sindh-flood-mapping-2022)*
 
 ![Flood extent every 12 days, July to December 2022](https://raw.githubusercontent.com/localghost-127/sindh-flood-mapping-2022/main/docs/figures/flood_extent_2022.gif)
 

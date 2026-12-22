@@ -1,0 +1,29 @@
+---
+layout: none
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · localghost-127</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/site.css?v=6">
+</head>
+<body>
+<canvas id="ambient" aria-hidden="true"></canvas>
+<div class="term">
+  <header class="bar"><a class="host" href="/" style="text-decoration:none;margin:0">syed@<b>localghost-127</b>:~</a><nav><a href="/#work">~/work</a><a href="/#contact">contact</a></nav></header>
+  <p class="cmd"><b>~ $</b> <span class="typed">cd <span id="path"></span></span></p>
+  <p class="out reveal" style="color:var(--silt)">cd: no such file or directory</p>
+  <p class="out reveal" style="margin-top:14px">This page doesn't exist, or it moved. <a href="/">cd ~</a> to go home, or <a href="/#work">ls work/</a>.</p>
+  <div id="shell" class="shell">
+    <div id="shell-out" class="shell-out" aria-live="polite"></div>
+    <form id="shell-form" class="cmd shell-line" autocomplete="off"><label for="shell-in"><b>~ $</b></label> <input id="shell-in" class="shell-in" spellcheck="false" autocapitalize="off" aria-label="Type a command. Try help." placeholder="type help"><span class="cursor" aria-hidden="true"></span></form>
+  </div>
+</div>
+<script>document.getElementById('path').textContent=location.pathname.replace(/^\//,'')||'?';</script>
+<script src="/assets/site.js?v=6"></script>
+</body>
+</html>

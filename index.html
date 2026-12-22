@@ -5,15 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Syed M. Abubakar · localghost-127</title>
 <meta name="description" content="Syed M. Abubakar maps land and water in Pakistan from satellite radar, and checks how far the maps can be trusted.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#12181b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Syed M. Abubakar">
+<meta property="og:image" content="https://localghost-127.github.io/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Syed M. Abubakar: I map land and water in Pakistan from satellite radar, and check how far the maps can be trusted.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://localghost-127.github.io/assets/og.png">
+<meta property="og:title" content="Syed M. Abubakar · localghost-127">
+<meta property="og:description" content="I map land and water in Pakistan from satellite radar, and check how far the maps can be trusted.">
+<meta property="og:url" content="https://localghost-127.github.io/">
 <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<canvas id="ambient" aria-hidden="true"></canvas>
 <div class="term">
   <header class="bar">
     <span class="host">syed@<b>localghost-127</b>:~</span>
-    <nav><a href="#work">~/work</a><a href="#writing">~/writing</a><a href="#contact">contact</a></nav>
+    <nav><a href="#work">~/work</a><a href="#writing">~/writing</a><a href="assets/Syed_M_Abubakar_CV.pdf">cv.pdf</a><a href="#contact">contact</a></nav>
   </header>
 
   <p class="cmd"><b>~ $</b> <span class="typed" data-type="whoami">whoami</span></p>
@@ -25,6 +40,7 @@
         <dt>based</dt><dd>Islamabad, Pakistan</dd>
         <dt>works in</dt><dd>Earth Engine, Python, PyTorch, web apps</dd>
         <dt>open to</dt><dd>remote and contract work, research roles</dd>
+        <dt>now</dt><dd class="now"><span class="pulse" aria-hidden="true"></span>hand-labelling 93 flood chips for Sindh</dd>
       </dl>
     </div>
     <figure class="portrait" style="margin:0">
@@ -39,6 +55,7 @@
       <div class="scene" id="scene">
         <img class="base" src="assets/img/flood_map.jpg" alt="">
         <img class="wet" src="assets/img/flood_map.jpg" alt="Sentinel-1 radar map of Dadu district, Sindh, with the 2022 flood water in cyan around Manchar Lake">
+        <canvas class="dotmap" aria-hidden="true"></canvas>
         <div class="scanline" aria-hidden="true"></div>
         <svg class="sat" viewBox="0 0 64 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
           <rect x="24" y="9" width="12" height="10"/>
@@ -77,23 +94,23 @@
   <p class="cmd" id="work"><b>~ $</b> <span class="typed" data-type="ls -l work/">ls -l work/</span></p>
   <div class="ls reveal">
     <a class="entry" href="projects/sindh-floods-2022/">
-      <span class="perm">drwxr-xr-x</span><img class="thumb" src="assets/img/thumb_flood.jpg" alt="">
+      <span class="perm">drwxr-xr-x</span><span class="thumbwrap"><img class="thumb" src="assets/img/thumb_flood.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
       <span><span class="name">sindh-floods-2022/</span><span class="desc">Change detection vs a U-Net, scored against the UN's expert flood map, then traced to why global flood models fail in Pakistan.</span></span>
       <span class="size">IoU 0.82</span></a>
     <a class="entry" href="projects/mountain-lakes-2019-2025/">
-      <span class="perm">drwxr-xr-x</span><img class="thumb" src="assets/img/thumb_lakes.jpg" alt="">
+      <span class="perm">drwxr-xr-x</span><span class="thumbwrap"><img class="thumb" src="assets/img/thumb_lakes.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
       <span><span class="name">mountain-lakes-2019-2025/</span><span class="desc">2,689 lakes above 2,500 m over seven summers, with a trend test that doesn't fool itself. Mostly no.</span></span>
       <span class="size">7 of 363</span></a>
     <div class="entry locked">
-      <span class="perm">drwx------</span><img class="thumb" src="assets/img/thumb_labels.jpg" alt="" style="opacity:.5">
+      <span class="perm">drwx------</span><span class="thumbwrap dim-thumb"><img class="thumb" src="assets/img/thumb_labels.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
       <span><span class="name">sindh-flood-labels/</span><span class="desc">93 hand-labelled radar chips from the landscapes where flood models fail. Not public yet.</span></span>
       <span class="size dim">wip</span></div>
   </div>
 
   <p class="cmd"><b>~ $</b> <span class="typed" data-type="cat other-work.txt">cat other-work.txt</span></p>
   <ul class="list reveal">
-    <li><b>Omnify X Technologies</b>, co-founder: portals and web apps for clients in the UK, US, Australia and Europe</li>
-    <li><b>Maktaba Project</b>, co-founder: the largest online Urdu library, 100,000+ texts</li>
+    <li><b><a href="https://omnifyxtechnologies.online/">Omnify X Technologies</a></b>, co-founder: portals and web apps for clients in the UK, US, Australia and Europe</li>
+    <li><b><a href="https://kutub-khana.com/">Maktaba Project</a></b>, co-founder: the largest online Urdu library, 100,000+ texts</li>
     <li><b>Voltaire</b>, founder: robotics and computer-science workshops for underprivileged children</li>
   </ul>
 
@@ -105,12 +122,15 @@
   </ul>
 
   <p class="cmd" id="contact"><b>~ $</b> <span class="typed" data-type="mail syed">mail syed</span></p>
-  <p class="out reveal">Have a land or water question? Write to <a href="mailto:syedmabubakar0@gmail.com">syedmabubakar0@gmail.com</a>, or find me on <a href="https://github.com/localghost-127">GitHub</a> and <a href="https://linkedin.com/in/syed-m-abubakar">LinkedIn</a>.</p>
-  <p class="cmd"><b>~ $</b> <span class="cursor" aria-hidden="true"></span></p>
+  <p class="out reveal">Have a land or water question? Write to <a href="mailto:syedmabubakar0@gmail.com">syedmabubakar0@gmail.com</a>, grab my <a href="assets/Syed_M_Abubakar_CV.pdf">CV</a>, or find me on <a href="https://github.com/localghost-127">GitHub</a> and <a href="https://www.linkedin.com/in/syed-m-abubakar-7aa453246/">LinkedIn</a>.</p>
+  <div id="shell" class="shell">
+    <div id="shell-out" class="shell-out" aria-live="polite"></div>
+    <form id="shell-form" class="cmd shell-line" autocomplete="off"><label for="shell-in"><b>~ $</b></label> <input id="shell-in" class="shell-in" spellcheck="false" autocapitalize="off" aria-label="Type a command. Try help." placeholder="type help"><span class="cursor" aria-hidden="true"></span></form>
+  </div>
 
   <footer class="foot"><span>Syed M. Abubakar</span><span>maps contain modified Copernicus Sentinel data</span></footer>
 </div>
-<script src="assets/dots.js?v=4"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/dots.js?v=6"></script>
+<script src="assets/site.js?v=6"></script>
 </body>
 </html>

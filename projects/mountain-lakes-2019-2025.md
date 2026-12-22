@@ -1,14 +1,19 @@
 ---
 layout: default
-
 title: "Are northern Pakistan's mountain lakes growing?"
+description: "A Sentinel-2 inventory of 2,689 lakes above 2,500 m, 2019–2025, with trend tests that correct for testing hundreds of lakes at once."
 permalink: /projects/mountain-lakes-2019-2025/
+thumb: /assets/img/thumb_lakes.jpg
+stats:
+  - [lakes mapped, "2,689"]
+  - [overall trend, "none (p = 0.32)"]
+  - [steady trends after correction, "7 growing, 1 shrinking"]
+  - [lakes within 2 km of a glacier, "58%"]
+stack: Sentinel-2 · Google Earth Engine · Python · GLIMS
+repo: https://github.com/localghost-127/sindh-flood-mapping-2022/blob/main/notes/stage3.md
+next_title: sindh-floods-2022/
+next_url: /projects/sindh-floods-2022/
 ---
-
-# Are northern Pakistan's mountain lakes growing? Mostly no, and how to tell
-
-*Sentinel-2 lake inventory above 2,500 m, 2019–2025 · Google Earth Engine, Python*
-*[Code and data on GitHub](https://github.com/localghost-127/sindh-flood-mapping-2022/blob/main/notes/stage3.md)*
 
 ![High-mountain lake area per year and the lakes with a clear trend](https://raw.githubusercontent.com/localghost-127/sindh-flood-mapping-2022/main/docs/figures/stage3_lakes.png)
 
