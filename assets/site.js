@@ -52,15 +52,15 @@
     if (trail.length > 60) trail.shift();
   }, { passive: true });
   if (amb) {
-    var actx = amb.getContext('2d'), W = 0, H = 0, grid = [], GAP = 24, last = 0;
+    var actx = amb.getContext('2d'), W = 0, H = 0, grid = [], GAP = 24, last = 0, small = window.innerWidth < 700;
     function buildAmb() {
-      var r = fit(amb); W = r.width; H = r.height; grid = [];
+      var r = fit(amb); W = r.width; H = r.height; grid = []; small = W < 700; GAP = small ? 34 : 24;
       for (var y = GAP / 2; y < H; y += GAP) for (var x = GAP / 2; x < W; x += GAP) grid.push({ x: x, y: y, p: Math.random() * 6.283, q: 0.6 + Math.random() * 0.8 });
     }
     buildAmb(); window.addEventListener('resize', buildAmb);
     function ambFrame(now) {
       requestAnimationFrame(ambFrame);
-      if (now - last < 33) return; last = now;
+      if (now - last < (small ? 55 : 33)) return; last = now;
       var t = now / 1000;
       actx.setTransform(DPR, 0, 0, DPR, 0, 0); actx.clearRect(0, 0, W, H);
       for (var i = 0; i < grid.length; i++) {
@@ -92,8 +92,12 @@
     function resizeP() { size = fit(cv).width; }
     function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3); }
     var pm = { x: -1e4, y: -1e4 };
+    var dq = 0;
     function draw(now) {
       var cell = size / N, el = (now - start) / 1000, c = size / 2;
+      // as the hero scrolls away, the face dissolves into the radar noise; scrolling back reassembles it
+      var pr = cv.getBoundingClientRect(), qt = Math.min(1, Math.max(0, (-pr.top + pr.height * 0.15) / (pr.height * 0.9)));
+      dq += (qt - dq) * 0.1;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, size, size);
       for (var n = 0; n < dots.length; n++) {
         var d = dots[n], hx = (d.i + 0.5) * cell, hy = (d.j + 0.5) * cell, dist = Math.hypot(hx - c, hy - c) / c;
@@ -109,11 +113,17 @@
         }
         d.lit = (d.lit || 0) + (lit - (d.lit || 0)) * 0.18;
         d.ox += (tx - d.ox) * 0.12; d.oy += (ty - d.oy) * 0.12; x += d.ox; y += d.oy;
+        if (dq > 0.002) {
+          var dqi = Math.min(1, Math.max(0, dq * 1.6 - d.sx * 0.6)), ang = Math.atan2(hy - c + 0.01, hx - c) + (d.sy - 0.5) * 1.2;
+          x += Math.cos(ang) * dqi * size * (0.12 + 0.25 * d.sy) + Math.sin(el * 0.8 + d.ph) * dqi * 3;
+          y += Math.sin(ang) * dqi * size * (0.12 + 0.25 * d.sy) - dqi * size * 0.1;
+        }
         var f = 0.5 + 0.5 * Math.sin(el * (1.4 + d.ph2 * 0.25) + d.ph);
         var r = d.v * cell * 0.56 * (1 - 0.3 * amt + 0.55 * amt * f);
         var hot = Math.pow(f, 6) * amt, a = (0.72 + 0.28 * f) * (reduce ? p : 0.35 + 0.65 * Math.min(1, p * 1.4));
-        if (hot > 0.3 && amt > 0.5 && p >= 1) { ctx.fillStyle = mix(0.6, 0.14 * hot); ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, 6.2832); ctx.fill(); }
+        if (hot > 0.3 && amt > 0.5 && p >= 1 && dq < 0.05) { ctx.fillStyle = mix(0.6, 0.14 * hot); ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, 6.2832); ctx.fill(); }
         if (d.lit > 0.02) { r *= 1 + 0.3 * d.lit; a = Math.min(1, a + 0.3 * d.lit); }
+        if (dq > 0.002) { var fade = Math.min(1, Math.max(0, dq * 1.6 - d.sx * 0.6)); r *= 1 - 0.55 * fade; a *= 1 - 0.75 * fade; }
         ctx.fillStyle = mix(Math.min(1, hot * 0.35 + 0.75 * d.lit), a);
         ctx.beginPath(); ctx.arc(x, y, Math.max(0.35, r), 0, 6.2832); ctx.fill();
       }
@@ -124,6 +134,8 @@
     window.addEventListener('resize', function () { resizeP(); if (!running) draw(performance.now()); });
     cv.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); pm.x = e.clientX - r.left; pm.y = e.clientY - r.top; });
     cv.addEventListener('pointerleave', function () { pm.x = pm.y = -1e4; });
+    cv.addEventListener('pointerdown', function (e) { var r = cv.getBoundingClientRect(); pm.x = e.clientX - r.left; pm.y = e.clientY - r.top; });
+    cv.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') setTimeout(function () { pm.x = pm.y = -1e4; }, 500); });
     whenVisible(cv, function (v) { visible = v; setRunning(v && !document.hidden); });
     document.addEventListener('visibilitychange', function () { setRunning(!document.hidden && visible); });
   }
@@ -141,11 +153,11 @@
   Array.prototype.forEach.call(document.querySelectorAll('.thumbwrap'), function (wrap) {
     var img = wrap.querySelector('img'), c = wrap.querySelector('canvas');
     ready(img, function () {
-      var S = sampleImage(img, 34); if (!S) { document.documentElement.classList.add('no-dots'); return; }
+      var S = sampleImage(img, 52); if (!S) { document.documentElement.classList.add('no-dots'); return; }
       var x2 = c.getContext('2d'), list = [];
       for (var j = 0; j < S.h; j++) for (var i = 0; i < S.w; i++) {
-        var o = (j * S.w + i) * 4, R = S.px[o], G = S.px[o + 1], B = S.px[o + 2], L = (0.3 * R + 0.59 * G + 0.11 * B) / 255;
-        list.push({ i: i, j: j, L: L, fl: isFlood(R, G, B), p: Math.random() * 6.283, q: 1 + Math.random() });
+        var o = (j * S.w + i) * 4, R = S.px[o], G = S.px[o + 1], B = S.px[o + 2], Lm = (0.3 * R + 0.59 * G + 0.11 * B) / 255;
+        list.push({ i: i, j: j, L: Lm, c: 'rgb(' + Math.min(255, R * 1.15 + 12 | 0) + ',' + Math.min(255, G * 1.15 + 12 | 0) + ',' + Math.min(255, B * 1.15 + 12 | 0) + ')', fl: isFlood(R, G, B), p: Math.random() * 6.283, q: 0.8 + Math.random() });
       }
       var on = false;
       function paint(now) {
@@ -154,66 +166,89 @@
         x2.setTransform(DPR, 0, 0, DPR, 0, 0); x2.fillStyle = GROUND; x2.fillRect(0, 0, r.width, r.height);
         for (var n = 0; n < list.length; n++) {
           var d = list[n], f = 0.5 + 0.5 * Math.sin(t * d.q + d.p);
-          var rad = cell * 0.5 * Math.min(1, (d.fl ? 0.8 : d.L * 1.25) * (0.8 + 0.35 * f));
-          if (rad < 0.25) continue;
-          x2.fillStyle = d.fl ? mix(1, 0.75 + 0.25 * f) : mix(0, 0.55 + 0.45 * f);
+          var rad = cell * 0.62 * (0.45 + 0.55 * Math.min(1, d.L * 1.4)) * (d.fl ? 0.92 + 0.16 * f : 0.96 + 0.06 * f);
+          x2.globalAlpha = d.fl ? 0.85 + 0.15 * f : 0.9;
+          x2.fillStyle = d.c;
           x2.beginPath(); x2.arc((d.i + 0.5) * cell, (d.j + 0.5) * cell, rad, 0, 6.2832); x2.fill();
         }
+        x2.globalAlpha = 1;
         if (on) requestAnimationFrame(paint);
       }
       whenVisible(wrap, function (v) { if (v && !on) { on = true; requestAnimationFrame(paint); } else if (!v) on = false; });
     });
   });
 
-  /* ---------- flood map in dots + satellite pass ---------- */
-  var scene = document.getElementById('scene'), km = document.getElementById('km');
-  if (scene) {
-    var mapImg = scene.querySelector('.wet'), dm = scene.querySelector('.dotmap');
-    ready(mapImg, function () {
-      var S = dm && sampleImage(mapImg, 110); if (!S) { document.documentElement.classList.add('no-dots'); return; }
-      var mctx = dm.getContext('2d'), land = [], wet = [];
-      for (var j = 0; j < S.h; j++) for (var i = 0; i < S.w; i++) {
-        var o = (j * S.w + i) * 4, R = S.px[o], G = S.px[o + 1], B = S.px[o + 2], L = (0.3 * R + 0.59 * G + 0.11 * B) / 255;
-        if (isFlood(R, G, B)) wet.push({ i: i, j: j, p: Math.random() * 6.283, q: 1 + Math.random() * 1.2 });
-        else land.push({ i: i, j: j, L: L });
+  /* ---------- scroll-driven flood: 15 twelve-day windows, Jul to Dec 2022 ---------- */
+  var scrolly = document.getElementById('scrolly');
+  if (scrolly) {
+    var AREAS = [49.8, 221.5, 918.0, 842.7, 1124.7, 3862.8, 3787.7, 2710.1, 2270.9, 2009.3, 1822.6, 1562.1, 1376.1, 1134.4, 967.1];
+    var PTS = [[0,98.9],[21.4,95],[42.9,79.3],[64.3,81],[85.7,74.7],[107.1,13.1],[128.6,14.8],[150,39],[171.4,48.9],[192.9,54.8],[214.3,59],[235.7,64.9],[257.1,69],[278.6,74.5],[300,78.2]];
+    var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function day(k, add) { var d = new Date(Date.UTC(2022, 6, 1 + 12 * k + (add || 0))); return [d.getUTCDate(), MON[d.getUTCMonth()]]; }
+    var NOTES = { 0: 'Early July: the monsoon has started, but almost nothing is flooded yet.', 2: 'Late July: water starts spreading across the plain.', 5: 'The peak. Water reaches 3,863 km², and the plain west of the Indus fills.', 7: 'Late September: the water starts to drain, slowly.', 11: 'November: much of the flood is still standing, months later.', 14: 'Mid-December: 967 km² is still under water, a quarter of the peak.' };
+    var sc = document.getElementById('scene'), dm2 = sc.querySelector('.dotmap'), km2 = document.getElementById('km'), win = document.getElementById('win'),
+        fname = document.getElementById('fname'), note = document.getElementById('note'), hint = document.getElementById('hint'),
+        sx = document.getElementById('sparkx'), sdot = document.getElementById('sparkdot');
+    var sprite = new Image(); sprite.src = (document.querySelector('link[rel=stylesheet]').getAttribute('href') || '').split('assets/')[0] + 'assets/img/flood_windows.png';
+    ready(sprite, function () {
+      var SP = sampleImage(sprite, sprite.naturalWidth); if (!SP) { document.documentElement.classList.add('no-dots'); return; }
+      var C = SP.w, R = Math.round(SP.h / 16), N = C * R;
+      function tile(k, i, j) { return SP.px[((k * R + j) * C + i) * 4] / 255; }
+      var land = [], cells = [];
+      for (var j = 0; j < R; j++) for (var i = 0; i < C; i++) {
+        land.push(tile(0, i, j));
+        var m = []; for (var k = 0; k < 15; k++) m.push(tile(k + 1, i, j));
+        cells.push({ i: i, j: j, m: m, p: Math.random() * 6.283, q: 1 + Math.random() * 1.2 });
       }
-      var base = document.createElement('canvas'), bw = 0;
+      var wetCells = cells.filter(function (c) { return Math.max.apply(null, c.m) > 0.35; });
+      var ctx3 = dm2.getContext('2d'), base = document.createElement('canvas'), bw = 0;
       function buildBase() {
-        var r = fit(dm); bw = r.width; base.width = dm.width; base.height = dm.height;
-        var b = base.getContext('2d'), cell = r.width / S.w; b.setTransform(DPR, 0, 0, DPR, 0, 0);
+        var r = fit(dm2); bw = r.width; base.width = dm2.width; base.height = dm2.height;
+        var b = base.getContext('2d'), cell = r.width / C; b.setTransform(DPR, 0, 0, DPR, 0, 0);
         b.fillStyle = GROUND; b.fillRect(0, 0, r.width, r.height);
-        for (var n = 0; n < land.length; n++) {
-          var d = land[n], rad = cell * 0.5 * Math.min(1, d.L * 1.35); if (rad < 0.2) continue;
-          b.fillStyle = mix(0, 0.85); b.beginPath(); b.arc((d.i + 0.5) * cell, (d.j + 0.5) * cell, rad, 0, 6.2832); b.fill();
+        for (var n = 0; n < N; n++) {
+          var L0 = land[n], rad = cell * 0.46 * Math.min(1, L0 * 1.25); if (rad < 0.25) continue;
+          b.fillStyle = mix(0, 0.5); b.beginPath(); b.arc((n % C + 0.5) * cell, ((n / C | 0) + 0.5) * cell, rad, 0, 6.2832); b.fill();
         }
       }
       buildBase(); window.addEventListener('resize', buildBase);
-      var TOTAL = 3863, passMs = reduce ? 7000 : 4800, holdMs = reduce ? 6000 : 4200, t0 = null, active = false;
+      var w = 0, target = 0, last = -1, visibleS = false;
+      function progress() {
+        var r = scrolly.getBoundingClientRect(), span = r.height - window.innerHeight;
+        return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      }
       function frame(now) {
-        if (!active) return;
-        if (t0 === null) t0 = now;
-        var tt = (now - t0) % (passMs + holdMs), p = Math.min(1, tt / passMs);
-        var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        scene.style.setProperty('--hide', (100 - e * 100).toFixed(2) + '%');
-        scene.style.setProperty('--scan', p < 1 ? '1' : '0');
-        scene.style.setProperty('--satx', (72 - e * 30).toFixed(1) + '%');
-        if (km) km.textContent = Math.round(TOTAL * e).toLocaleString('en-US');
-        var r = dm.getBoundingClientRect(); if (Math.abs(r.width - bw) > 1) buildBase();
-        var cell = r.width / S.w, t = now / 1000, edge = e * S.h;
-        mctx.setTransform(1, 0, 0, 1, 0, 0); mctx.drawImage(base, 0, 0);
-        mctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        for (var n = 0; n < wet.length; n++) {
-          var d = wet[n]; if (d.j > edge) continue;
-          var f = 0.5 + 0.5 * Math.sin(t * d.q * 1.6 + d.p), fresh = Math.max(0, 1 - (edge - d.j) / 6);
-          var rad = cell * 0.5 * (0.7 + 0.35 * f + 0.5 * fresh);
-          if (f > 0.9) { mctx.fillStyle = mix(1, 0.12); mctx.beginPath(); mctx.arc((d.i + 0.5) * cell, (d.j + 0.5) * cell, rad * 3, 0, 6.2832); mctx.fill(); }
-          mctx.fillStyle = mix(1 - 0.6 * fresh, 0.7 + 0.3 * f);
-          mctx.beginPath(); mctx.arc((d.i + 0.5) * cell, (d.j + 0.5) * cell, rad, 0, 6.2832); mctx.fill();
+        if (!visibleS) return;
+        target = progress() * 14; w += (target - w) * 0.12;
+        if (Math.abs(target - w) < 0.002) w = target;
+        var k0 = Math.floor(w), k1 = Math.min(14, k0 + 1), f = w - k0;
+        var r = dm2.getBoundingClientRect(); if (Math.abs(r.width - bw) > 1) buildBase();
+        var cell = r.width / C, t = now / 1000;
+        ctx3.setTransform(1, 0, 0, 1, 0, 0); ctx3.drawImage(base, 0, 0); ctx3.setTransform(DPR, 0, 0, DPR, 0, 0);
+        for (var n = 0; n < wetCells.length; n++) {
+          var c = wetCells[n], v = c.m[k0] * (1 - f) + c.m[k1] * f; if (v < 0.12) continue;
+          var sh = 0.5 + 0.5 * Math.sin(t * c.q * 1.6 + c.p), rad = cell * 0.5 * Math.min(1.15, (0.45 + 0.65 * v) * (0.88 + 0.22 * sh));
+          var x = (c.i + 0.5) * cell, y = (c.j + 0.5) * cell;
+          if (sh > 0.9 && v > 0.6) { ctx3.fillStyle = mix(1, 0.12); ctx3.beginPath(); ctx3.arc(x, y, rad * 3, 0, 6.2832); ctx3.fill(); }
+          ctx3.fillStyle = mix(1, Math.min(1, v * (0.75 + 0.25 * sh)));
+          ctx3.beginPath(); ctx3.arc(x, y, rad, 0, 6.2832); ctx3.fill();
         }
+        var k = Math.round(w);
+        if (km2) km2.textContent = Math.round(AREAS[k0] * (1 - f) + AREAS[k1] * f).toLocaleString('en-US');
+        var px = PTS[k0][0] + (PTS[k1][0] - PTS[k0][0]) * f, py = PTS[k0][1] + (PTS[k1][1] - PTS[k0][1]) * f;
+        if (sx) { sx.setAttribute('x1', px); sx.setAttribute('x2', px); }
+        if (sdot) { sdot.setAttribute('cx', px); sdot.setAttribute('cy', py); }
+        if (k !== last) {
+          last = k; var a = day(k), b = day(k, 11);
+          if (win) win.textContent = a[0] + ' ' + a[1] + ' \u2013 ' + b[0] + ' ' + b[1] + ' 2022';
+          if (fname) fname.textContent = ('0' + a[0]).slice(-2) + a[1].toLowerCase();
+          var nk = Object.keys(NOTES).map(Number).filter(function (q) { return q <= k; }).pop();
+          if (note) note.textContent = NOTES[nk];
+        }
+        if (hint) hint.style.opacity = w > 0.3 ? 0 : 1;
         requestAnimationFrame(frame);
       }
-      scene.addEventListener('click', function () { scene.classList.toggle('sharp'); });
-      whenVisible(scene, function (v) { if (v && !active) { active = true; t0 = null; requestAnimationFrame(frame); } else if (!v) active = false; });
+      whenVisible(scrolly, function (v) { var was = visibleS; visibleS = v; if (v && !was) requestAnimationFrame(frame); });
     });
   }
 
@@ -225,7 +260,7 @@
     var L = function (href, text) { return '<a href="' + href + '">' + text + '</a>'; };
     var cmdsMap = {
       help: function () { return 'commands:\n  whoami        who this is\n  ls            list the work\n  open &lt;name&gt;   open a project (floods, lakes)\n  cat about.txt a little more\n  contact       how to reach me\n  github        my code\n  date          time in Islamabad\n  cv            download my CV\n  now           what I\'m working on\n  writing       where I write\n  clear         clear the screen'; },
-      whoami: function () { return 'Syed M. Abubakar. I map land and water in Pakistan from satellite radar, and check how far the maps can be trusted.'; },
+      whoami: function () { setTimeout(miniPortrait, 0); return '<canvas class="mini" width="1" height="1" aria-hidden="true"></canvas>Syed M. Abubakar. I map land and water in Pakistan from satellite radar, and check how far the maps can be trusted.'; },
       ls: function () { return L(ROOT + 'projects/sindh-floods-2022/', 'sindh-floods-2022/') + '   ' + L(ROOT + 'projects/mountain-lakes-2019-2025/', 'mountain-lakes-2019-2025/') + '   sindh-flood-labels/ (not public yet)'; },
       'cat about.txt': function () { return 'Floods, rivers and mountain lakes in Pakistan. Earth Engine and Python for the analysis, PyTorch for the models, and web apps so the results get used. I also edit The Forward Review and teach maths.'; },
       contact: function () { return L('mailto:syedmabubakar0@gmail.com', 'syedmabubakar0@gmail.com') + '   ' + L('https://www.linkedin.com/in/syed-m-abubakar-7aa453246/', 'linkedin'); },
@@ -243,6 +278,22 @@
       var m = { floods: ROOT + 'projects/sindh-floods-2022/', 'sindh-floods-2022': ROOT + 'projects/sindh-floods-2022/', lakes: ROOT + 'projects/mountain-lakes-2019-2025/', 'mountain-lakes-2019-2025': ROOT + 'projects/mountain-lakes-2019-2025/' };
       var k = (arg || '').replace(/\/$/, ''); if (m[k]) { setTimeout(function () { location.href = m[k]; }, 350); return 'opening ' + k + '…'; }
       return null;
+    }
+    function miniPortrait() {
+      var cs = out.querySelectorAll('canvas.mini'), mc = cs[cs.length - 1];
+      if (!mc || !window.DOTS) { if (mc) mc.remove(); return; }
+      var r = fit(mc), S = r.width, x4 = mc.getContext('2d'), Nn = DOTS.n, dd = DOTS.d, t0 = performance.now(), pts = [];
+      for (var k = 0; k < dd.length; k += 3) pts.push([dd[k] / 9, dd[k + 1], dd[k + 2], Math.random(), Math.random()]);
+      (function step(now) {
+        var e = Math.min(1, (now - t0) / 1400), cell = S / Nn;
+        x4.setTransform(DPR, 0, 0, DPR, 0, 0); x4.clearRect(0, 0, S, S);
+        for (var n = 0; n < pts.length; n++) {
+          var q = pts[n], pe = Math.min(1, Math.max(0, (e - q[3] * 0.4) / 0.6)), ee = 1 - Math.pow(1 - pe, 3);
+          var hx = (q[1] + 0.5) * cell, hy = (q[2] + 0.5) * cell, x = hx + (q[4] * S - hx) * (1 - ee), y = hy + (q[3] * S - hy) * (1 - ee);
+          x4.fillStyle = mix(1 - ee, 0.4 + 0.6 * ee); x4.beginPath(); x4.arc(x, y, Math.max(0.3, q[0] * cell * 0.58), 0, 6.2832); x4.fill();
+        }
+        if (e < 1) requestAnimationFrame(step);
+      })(t0);
     }
     function print(cmd, html, isErr) {
       var e = document.createElement('div'); e.className = 'echo'; e.innerHTML = '<b>~ $</b> <span></span>'; e.querySelector('span').textContent = cmd;
