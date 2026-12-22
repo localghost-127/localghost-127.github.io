@@ -12,8 +12,8 @@ stats:
   - ["uncertain: disagree vs agree with UN map", "68% vs 22%"]
 stack: PyTorch · NumPy · conformal prediction · bootstrap · Sentinel-1
 repo: https://github.com/localghost-127/sindh-flood-mapping-2022/tree/stage2d-uncertainty
-next_title: mountain-lakes-2019-2025/
-next_url: /projects/mountain-lakes-2019-2025/
+next_title: concrete-frontier/
+next_url: /projects/concrete-frontier/
 ---
 
 ## In short
