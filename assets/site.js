@@ -219,7 +219,7 @@
       }
       function frame(now) {
         if (!visibleS) return;
-        target = progress() * 14; w += (target - w) * 0.12;
+        target = progress() * 14; w += (target - w) * 0.28;
         if (Math.abs(target - w) < 0.002) w = target;
         var k0 = Math.floor(w), k1 = Math.min(14, k0 + 1), f = w - k0;
         var r = dm2.getBoundingClientRect(); if (Math.abs(r.width - bw) > 1) buildBase();
