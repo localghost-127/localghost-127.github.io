@@ -259,9 +259,9 @@
     var ROOT = (document.querySelector('link[rel=stylesheet]').getAttribute('href') || '').split('assets/')[0];
     var L = function (href, text) { return '<a href="' + href + '">' + text + '</a>'; };
     var cmdsMap = {
-      help: function () { return 'commands:\n  whoami        who this is\n  ls            list the work\n  open &lt;name&gt;   open a project (floods, lakes)\n  cat about.txt a little more\n  contact       how to reach me\n  github        my code\n  date          time in Islamabad\n  cv            download my CV\n  now           what I\'m working on\n  writing       where I write\n  clear         clear the screen'; },
+      help: function () { return 'commands:\n  whoami        who this is\n  ls            list the work\n  open &lt;name&gt;   open a project (floods, uncertainty, lakes)\n  cat about.txt a little more\n  contact       how to reach me\n  github        my code\n  date          time in Islamabad\n  cv            download my CV\n  now           what I\'m working on\n  writing       where I write\n  clear         clear the screen'; },
       whoami: function () { setTimeout(miniPortrait, 0); return '<canvas class="mini" width="1" height="1" aria-hidden="true"></canvas>Syed M. Abubakar. I map land and water in Pakistan from satellite radar, and check how far the maps can be trusted.'; },
-      ls: function () { return L(ROOT + 'projects/sindh-floods-2022/', 'sindh-floods-2022/') + '   ' + L(ROOT + 'projects/mountain-lakes-2019-2025/', 'mountain-lakes-2019-2025/') + '   sindh-flood-labels/ (not public yet)'; },
+      ls: function () { return L(ROOT + 'projects/sindh-floods-2022/', 'sindh-floods-2022/') + '   ' + L(ROOT + 'projects/flood-uncertainty/', 'flood-uncertainty/') + '   ' + L(ROOT + 'projects/mountain-lakes-2019-2025/', 'mountain-lakes-2019-2025/') + '   sindh-flood-labels/ (not public yet)'; },
       'cat about.txt': function () { return 'Floods, rivers and mountain lakes in Pakistan. Earth Engine and Python for the analysis, PyTorch for the models, and web apps so the results get used. I also edit The Forward Review and teach maths.'; },
       contact: function () { return L('mailto:syedmabubakar0@gmail.com', 'syedmabubakar0@gmail.com') + '   ' + L('https://www.linkedin.com/in/syed-m-abubakar-7aa453246/', 'linkedin'); },
       cv: function () { return 'download: ' + L(ROOT + 'assets/Syed_M_Abubakar_CV.pdf', 'Syed_M_Abubakar_CV.pdf'); },
@@ -275,7 +275,7 @@
       pwd: function () { return '/home/syed'; }
     };
     function opener(arg) {
-      var m = { floods: ROOT + 'projects/sindh-floods-2022/', 'sindh-floods-2022': ROOT + 'projects/sindh-floods-2022/', lakes: ROOT + 'projects/mountain-lakes-2019-2025/', 'mountain-lakes-2019-2025': ROOT + 'projects/mountain-lakes-2019-2025/' };
+      var m = { floods: ROOT + 'projects/sindh-floods-2022/', 'sindh-floods-2022': ROOT + 'projects/sindh-floods-2022/', lakes: ROOT + 'projects/mountain-lakes-2019-2025/', uncertainty: ROOT + 'projects/flood-uncertainty/', 'flood-uncertainty': ROOT + 'projects/flood-uncertainty/', 'mountain-lakes-2019-2025': ROOT + 'projects/mountain-lakes-2019-2025/' };
       var k = (arg || '').replace(/\/$/, ''); if (m[k]) { setTimeout(function () { location.href = m[k]; }, 350); return 'opening ' + k + '…'; }
       return null;
     }
@@ -308,7 +308,7 @@
       if (low === 'clear') { out.innerHTML = ''; return; }
       var parts = low.split(/\s+/), res = null;
       if (cmdsMap[low]) res = cmdsMap[low]();
-      else if (parts[0] === 'open' || parts[0] === 'cd') res = opener(parts[1] && parts[1].replace(/^work\//, '')) || 'no such project. try: open floods, open lakes';
+      else if (parts[0] === 'open' || parts[0] === 'cd') res = opener(parts[1] && parts[1].replace(/^work\//, '')) || 'no such project. try: open floods, open uncertainty, open lakes';
       else if (parts[0] === 'cat') res = 'cat: ' + (parts[1] || '') + ': try cat about.txt';
       else if (parts[0] === 'echo') res = raw.slice(5).replace(/[<>&]/g, '');
       else if (cmdsMap[parts[0]]) res = cmdsMap[parts[0]]();
