@@ -6,7 +6,7 @@ permalink: /projects/how-far-is-help/
 thumb: /assets/img/thumb_help.jpg
 stats:
   - [within an hour by vehicle, "97–98%"]
-  - [same, in Tharparkar, "66%"]
+  - ["same, in Tharparkar", "66%"]
   - [gained by five new hospitals, "365,000 people"]
   - ["Dadu hospitals, free map vs official", "0 vs 4"]
   - ["greedy vs exact best", "99.3%+"]
