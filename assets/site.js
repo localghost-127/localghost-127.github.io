@@ -106,9 +106,8 @@
         var f = 0.5 + 0.5 * Math.sin(el * (1.4 + d.ph2 * 0.25) + d.ph);
         var r = d.v * cell * 0.56 * (1 - 0.3 * amt + 0.55 * amt * f);
         var hot = Math.pow(f, 6) * amt, a = (0.72 + 0.28 * f) * (reduce ? p : 0.35 + 0.65 * Math.min(1, p * 1.4));
-        if (hot > 0.3 && amt > 0.5 && p >= 1) { ctx.fillStyle = mix(0.6, 0.14 * hot); ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, 6.2832); ctx.fill(); }
         if (d.lit > 0.02) { r *= 1 + 0.3 * d.lit; a = Math.min(1, a + 0.3 * d.lit); }
-        ctx.fillStyle = mix(Math.min(1, hot * 0.35 + 0.75 * d.lit), a);
+        ctx.fillStyle = mix(Math.min(1, hot * 0.08 + 0.3 * d.lit), a);
         ctx.beginPath(); ctx.arc(x, y, Math.max(0.35, r), 0, 6.2832); ctx.fill();
       }
     }
@@ -243,9 +242,9 @@
     var ROOT = (document.querySelector('link[rel=stylesheet]').getAttribute('href') || '').split('assets/')[0];
     var L = function (href, text) { return '<a href="' + href + '">' + text + '</a>'; };
     var cmdsMap = {
-      help: function () { return 'commands:\n  whoami        who this is\n  ls            list the work\n  open &lt;name&gt;   open a project (floods, uncertainty, concrete, lakes)\n  cat about.txt a little more\n  contact       how to reach me\n  github        my code\n  date          time in Islamabad\n  cv            download my CV\n  now           what I\'m working on\n  writing       where I write\n  clear         clear the screen'; },
+      help: function () { return 'commands:\n  whoami        who this is\n  ls            list the work\n  open &lt;name&gt;   open a project (floods, help, uncertainty, concrete, lakes, proofs)\n  cat about.txt a little more\n  contact       how to reach me\n  github        my code\n  date          time in Islamabad\n  cv            download my CV\n  now           what I\'m working on\n  writing       where I write\n  clear         clear the screen'; },
       whoami: function () { setTimeout(miniPortrait, 0); return '<canvas class="mini" width="1" height="1" aria-hidden="true"></canvas>Syed M. Abubakar. I work with satellite data on floods and land in Pakistan, and check how far the maps can be trusted.'; },
-      ls: function () { return L(ROOT + 'projects/sindh-floods-2022/', 'sindh-floods-2022/') + '   ' + L(ROOT + 'projects/flood-uncertainty/', 'flood-uncertainty/') + '   ' + L(ROOT + 'projects/concrete-frontier/', 'concrete-frontier/') + '   ' + L(ROOT + 'projects/mountain-lakes-2019-2025/', 'mountain-lakes-2019-2025/') + '   sindh-flood-labels/ (not public yet)'; },
+      ls: function () { return L(ROOT + 'projects/sindh-floods-2022/', 'sindh-floods-2022/') + '   ' + L(ROOT + 'projects/how-far-is-help/', 'how-far-is-help/') + '   ' + L(ROOT + 'projects/flood-uncertainty/', 'flood-uncertainty/') + '   ' + L(ROOT + 'projects/concrete-frontier/', 'concrete-frontier/') + '   ' + L(ROOT + 'projects/mountain-lakes-2019-2025/', 'mountain-lakes-2019-2025/') + '   ' + L(ROOT + 'projects/checked-guarantees/', 'checked-guarantees/') + '   sindh-flood-labels/ (not public yet)'; },
       'cat about.txt': function () { return 'Floods, rivers and mountain lakes in Pakistan. Earth Engine and Python for the analysis, PyTorch for the models, and web apps so the results get used. I also edit The Forward Review and teach maths.'; },
       contact: function () { return L('mailto:syedmabubakar0@gmail.com', 'syedmabubakar0@gmail.com') + '   ' + L('https://www.linkedin.com/in/syed-m-abubakar-7aa453246/', 'linkedin'); },
       cv: function () { return 'download: ' + L(ROOT + 'assets/Syed_M_Abubakar_CV.pdf', 'Syed_M_Abubakar_CV.pdf'); },
@@ -259,7 +258,7 @@
       pwd: function () { return '/home/syed'; }
     };
     function opener(arg) {
-      var m = { concrete: ROOT + 'projects/concrete-frontier/', 'concrete-frontier': ROOT + 'projects/concrete-frontier/', floods: ROOT + 'projects/sindh-floods-2022/', 'sindh-floods-2022': ROOT + 'projects/sindh-floods-2022/', lakes: ROOT + 'projects/mountain-lakes-2019-2025/', uncertainty: ROOT + 'projects/flood-uncertainty/', 'flood-uncertainty': ROOT + 'projects/flood-uncertainty/', 'mountain-lakes-2019-2025': ROOT + 'projects/mountain-lakes-2019-2025/' };
+      var m = { help: ROOT + 'projects/how-far-is-help/', 'how-far-is-help': ROOT + 'projects/how-far-is-help/', proofs: ROOT + 'projects/checked-guarantees/', 'checked-guarantees': ROOT + 'projects/checked-guarantees/', concrete: ROOT + 'projects/concrete-frontier/', 'concrete-frontier': ROOT + 'projects/concrete-frontier/', floods: ROOT + 'projects/sindh-floods-2022/', 'sindh-floods-2022': ROOT + 'projects/sindh-floods-2022/', lakes: ROOT + 'projects/mountain-lakes-2019-2025/', uncertainty: ROOT + 'projects/flood-uncertainty/', 'flood-uncertainty': ROOT + 'projects/flood-uncertainty/', 'mountain-lakes-2019-2025': ROOT + 'projects/mountain-lakes-2019-2025/' };
       var k = (arg || '').replace(/\/$/, ''); if (m[k]) { setTimeout(function () { location.href = m[k]; }, 350); return 'opening ' + k + '…'; }
       return null;
     }
@@ -292,7 +291,7 @@
       if (low === 'clear') { out.innerHTML = ''; return; }
       var parts = low.split(/\s+/), res = null;
       if (cmdsMap[low]) res = cmdsMap[low]();
-      else if (parts[0] === 'open' || parts[0] === 'cd') res = opener(parts[1] && parts[1].replace(/^work\//, '')) || 'no such project. try: open floods, open uncertainty, open concrete, open lakes';
+      else if (parts[0] === 'open' || parts[0] === 'cd') res = opener(parts[1] && parts[1].replace(/^work\//, '')) || 'no such project. try: open floods, open help, open uncertainty, open concrete, open lakes, open proofs';
       else if (parts[0] === 'cat') res = 'cat: ' + (parts[1] || '') + ': try cat about.txt';
       else if (parts[0] === 'echo') res = raw.slice(5).replace(/[<>&]/g, '');
       else if (cmdsMap[parts[0]]) res = cmdsMap[parts[0]]();

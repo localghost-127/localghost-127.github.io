@@ -236,3 +236,6 @@ a.entry:hover .thumbwrap canvas,a.entry:focus-visible .thumbwrap canvas{opacity:
 .case td:first-child{font-family:"Plex",monospace;font-size:14px}
 
 .case p em,.case li em{color:#e6ecea;font-style:italic}
+.case pre{margin:22px 0;padding:16px 18px;overflow-x:auto;border:1px solid var(--rule);font-size:13.5px;line-height:1.6}
+.case pre code{padding:0;background:none;border:0;white-space:pre;font-size:inherit}
+.case-stats dd{text-wrap:balance}

@@ -11,8 +11,8 @@ stats:
   - [still flooded in late December, "967 km²"]
 stack: Sentinel-1 · Google Earth Engine · PyTorch · WorldPop
 repo: https://github.com/localghost-127/sindh-flood-mapping-2022
-next_title: flood-uncertainty/
-next_url: /projects/flood-uncertainty/
+next_title: how-far-is-help/
+next_url: /projects/how-far-is-help/
 ---
 
 ![Flood extent every 12 days, July to December 2022](https://raw.githubusercontent.com/localghost-127/sindh-flood-mapping-2022/main/docs/figures/flood_extent_2022.gif)

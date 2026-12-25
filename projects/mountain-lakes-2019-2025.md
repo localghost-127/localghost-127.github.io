@@ -11,8 +11,8 @@ stats:
   - [lakes within 2 km of a glacier, "58%"]
 stack: Sentinel-2 · Google Earth Engine · Python · GLIMS
 repo: https://github.com/localghost-127/sindh-flood-mapping-2022/blob/main/notes/stage3.md
-next_title: sindh-floods-2022/
-next_url: /projects/sindh-floods-2022/
+next_title: checked-guarantees/
+next_url: /projects/checked-guarantees/
 ---
 
 ![High-mountain lake area per year and the lakes with a clear trend](https://raw.githubusercontent.com/localghost-127/sindh-flood-mapping-2022/main/docs/figures/stage3_lakes.png)
