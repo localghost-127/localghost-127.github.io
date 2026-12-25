@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Syed M. Abubakar · localghost-127</title>
-<meta name="description" content="Syed M. Abubakar maps land and water in Pakistan from satellite radar, and checks how far the maps can be trusted.">
+<meta name="description" content="Syed M. Abubakar uses satellites, code and maths to study land, water and cities in Pakistan: what floods, what gets built over, and who lives too far from a hospital.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <meta name="theme-color" content="#12181b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Syed M. Abubakar">
-<meta property="og:image" content="https://localghost-127.github.io/assets/og.png">
+<meta property="og:image" content="https://localghost-127.github.io/assets/og.png?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Syed M. Abubakar: I work with satellite data on floods and land in Pakistan, and check how far the maps can be trusted.">
+<meta property="og:image:alt" content="Syed M. Abubakar: I use satellites, code and maths to study land, water and cities in Pakistan: what floods, what gets built over, and who lives too far from a hospital.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://localghost-127.github.io/assets/og.png">
+<meta name="twitter:image" content="https://localghost-127.github.io/assets/og.png?v=2">
 <meta property="og:title" content="Syed M. Abubakar · localghost-127">
-<meta property="og:description" content="I work with satellite data on floods and land in Pakistan, and check how far the maps can be trusted.">
+<meta property="og:description" content="I use satellites, code and maths to study land, water and cities in Pakistan: what floods, what gets built over, and who lives too far from a hospital.">
 <meta property="og:url" content="https://localghost-127.github.io/">
 <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="stylesheet" href="assets/site.css?v=12">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -35,7 +35,7 @@
   <section class="hero reveal">
     <div>
       <h1>Syed M. Abubakar</h1>
-      <p class="lede">I work with satellite data on floods and land in Pakistan, and I check how far the maps can be trusted.</p>
+      <p class="lede">I use satellites, code and maths to study land, water and cities in Pakistan: what floods, what gets built over, and who lives too far from a hospital. I also build web apps, write and teach.</p>
       <dl class="stat">
         <dt>based</dt><dd>Islamabad, Pakistan</dd>
         <dt>works in</dt><dd>Earth Engine, Python, PyTorch, web apps</dd>
@@ -48,12 +48,11 @@
     </figure>
   </section>
 
-  <p class="cmd"><b>~ $</b> <span class="typed" data-type="gee run flood_2022_sindh.js --every 12d">gee run flood_2022_sindh.js --every 12d</span></p>
-  <section class="scrolly reveal" id="scrolly" aria-label="Flood water in Dadu district every 12 days, July to December 2022">
+  <h2 class="head">The 2022 flood around Dadu, every 12 days</h2>
+  <section class="scrolly on" id="scrolly" aria-label="Flood water in Dadu district every 12 days, July to December 2022">
     <div class="sticky">
       <div class="pass">
         <div class="viewer">
-          <div class="titlebar"><i></i><i></i><i></i><span>dadu_flood_<span id="fname">01jul</span>_2022.png</span></div>
           <div class="scene" id="scene">
             <img class="wet" src="assets/img/flood_map.jpg" alt="Sentinel-1 radar map of Dadu district, Sindh, with the 2022 flood water in cyan around Manchar Lake">
             <canvas class="dotmap" aria-hidden="true"></canvas>
@@ -61,12 +60,6 @@
           </div>
         </div>
         <div class="log">
-          <div>
-            <div class="row"><span>sensor</span><span>Sentinel-1, C-band radar</span></div>
-            <div class="row"><span>method</span><span>change detection, &minus;3 dB</span></div>
-            <div class="row"><span>window</span><span id="win">1 Jul &ndash; 12 Jul 2022</span></div>
-            <div class="row"><span>place</span><span>Dadu district, Sindh</span></div>
-          </div>
           <figure class="spark" aria-hidden="true" style="margin:0">
             <svg viewBox="-6 0 312 124">
               <path class="area" d="M0,98.9 21.4,95 42.9,79.3 64.3,81 85.7,74.7 107.1,13.1 128.6,14.8 150,39 171.4,48.9 192.9,54.8 214.3,59 235.7,64.9 257.1,69 278.6,74.5 300,78.2 300,100 0,100Z"/>
@@ -76,75 +69,54 @@
               <circle id="sparkdot" cx="0" cy="98.9" r="3.4" class="here"/>
               <text x="0" y="118" class="tick">Jul</text><text x="107" y="118" class="tick" text-anchor="middle">30 Aug</text><text x="300" y="118" class="tick" text-anchor="end">Dec</text>
             </svg>
-            <figcaption>flooded area every 12 days, Jul&ndash;Dec 2022</figcaption>
           </figure>
           <div>
-            <div class="dim">flooded area, 18,500 km² study area</div>
-            <div class="big"><span id="km">50</span> km²</div>
-            <p class="note" id="note">Radar sees through monsoon cloud. Cyan is water that wasn't there in May.</p>
+            <div class="dim" id="win">1 Jul &ndash; 12 Jul 2022</div>
+            <div class="big"><span id="km">50</span> km² under water</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <p class="cmd" id="work"><b>~ $</b> <span class="typed" data-type="ls -l work/">ls -l work/</span></p>
-  <div class="ls reveal">
+  <h2 class="head" id="work">Work</h2>
+  <div class="ls">
     <a class="entry" href="projects/sindh-floods-2022/">
-      <span class="perm">drwxr-xr-x</span><span class="thumbwrap"><img class="thumb" src="assets/img/thumb_flood.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">sindh-floods-2022/</span><span class="desc">Change detection vs a U-Net, scored against the UN's expert flood map, then traced to why global flood models fail in Pakistan.</span></span>
-      <span class="size">IoU 0.82</span></a>
+      <span class="thumbwrap"><img class="thumb" src="assets/img/thumb_flood.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
+      <span><span class="name">sindh-floods-2022/</span><span class="desc">Change detection vs a U-Net, scored against the UN's expert flood map, then traced to why global flood models fail in Pakistan.</span></span></a>
     <a class="entry" href="projects/how-far-is-help/">
-      <span class="perm">drwxr-xr-x</span><span class="thumbwrap"><img class="thumb" src="assets/img/thumb_help.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">how-far-is-help/</span><span class="desc">Minutes to the nearest hospital from everywhere people live in Sindh, and where five new ones would reach the most of them.</span></span>
-      <span class="size">97&ndash;98%</span></a>
+      <span class="thumbwrap"><img class="thumb" src="assets/img/thumb_help.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
+      <span><span class="name">how-far-is-help/</span><span class="desc">Minutes to the nearest hospital from everywhere people live in Sindh, and where five new ones would reach the most of them.</span></span></a>
     <a class="entry" href="projects/flood-uncertainty/">
-      <span class="perm">drwxr-xr-x</span><span class="thumbwrap"><img class="thumb" src="assets/img/thumb_uncertainty.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">flood-uncertainty/</span><span class="desc">Calibration and conformal prediction: every pixel says how sure it is, with a guarantee I test, and show where it breaks. A paper is in the works.</span></span>
-      <span class="size">90% sets</span></a>
+      <span class="thumbwrap"><img class="thumb" src="assets/img/thumb_uncertainty.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
+      <span><span class="name">flood-uncertainty/</span><span class="desc">Calibration and conformal prediction: every pixel says how sure it is, with a guarantee I test, and show where it breaks. A paper is in the works.</span></span></a>
     <a class="entry" href="projects/concrete-frontier/">
-      <span class="perm">drwxr-xr-x</span><span class="thumbwrap"><img class="thumb" src="assets/img/thumb_concrete.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">concrete-frontier/</span><span class="desc">Farmland turning into city around Islamabad: what two satellite maps say, and how much of it held up when checked against images.</span></span>
-      <span class="size">5 of 25</span></a>
+      <span class="thumbwrap"><img class="thumb" src="assets/img/thumb_concrete.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
+      <span><span class="name">concrete-frontier/</span><span class="desc">Farmland turning into city around Islamabad: what two satellite maps say, and how much of it held up when checked against images.</span></span></a>
     <a class="entry" href="projects/mountain-lakes-2019-2025/">
-      <span class="perm">drwxr-xr-x</span><span class="thumbwrap"><img class="thumb" src="assets/img/thumb_lakes.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">mountain-lakes-2019-2025/</span><span class="desc">2,689 lakes above 2,500 m over seven summers, with a trend test that doesn't fool itself. Mostly no.</span></span>
-      <span class="size">7 of 363</span></a>
+      <span class="thumbwrap"><img class="thumb" src="assets/img/thumb_lakes.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
+      <span><span class="name">mountain-lakes-2019-2025/</span><span class="desc">2,689 lakes above 2,500 m over seven summers, with a trend test that doesn't fool itself. Mostly no.</span></span></a>
     <a class="entry" href="projects/checked-guarantees/">
-      <span class="perm">drwxr-xr-x</span><span class="thumbwrap"><img class="thumb" src="assets/img/thumb_proofs.png" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">checked-guarantees/</span><span class="desc">The two proofs behind the flood and hospital projects, checked step by step by a computer in Lean 4.</span></span>
-      <span class="size">2 proofs</span></a>
-    <div class="entry locked">
-      <span class="perm">drwx------</span><span class="thumbwrap dim-thumb"><img class="thumb" src="assets/img/thumb_labels.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">sindh-flood-labels/</span><span class="desc">93 hand-labelled radar chips from the landscapes where flood models fail. Not public yet.</span></span>
-      <span class="size dim">wip</span></div>
+      <span class="thumbwrap"><img class="thumb" src="assets/img/thumb_proofs.png" alt=""><canvas aria-hidden="true"></canvas></span>
+      <span><span class="name">checked-guarantees/</span><span class="desc">The two proofs behind the flood and hospital projects, checked step by step by a computer in Lean 4.</span></span></a>
   </div>
-  <p class="out dim reveal" style="margin-top:18px">Also in progress: a two-page flood report for a single district, rice area in Punjab from satellite, and fairer tests for models of Indus river flow and snowmelt.</p>
+  <p class="out dim soon">In progress: 93 hand-labelled flood images from Sindh, a flood report for a single district, rice area in Punjab, and fairer tests for models of the Indus.</p>
 
-  <p class="cmd"><b>~ $</b> <span class="typed" data-type="cat other-work.txt">cat other-work.txt</span></p>
-  <ul class="list reveal">
+  <h2 class="head">Also</h2>
+  <ul class="list" id="writing">
     <li><b><a href="https://omnifyxtechnologies.online/">Omnify X Technologies</a></b>, co-founder: portals and web apps for clients in the UK, US, Australia and Europe</li>
     <li><b><a href="https://kutub-khana.com/">Maktaba Project</a></b>, co-founder: the largest online Urdu library, 100,000+ texts</li>
     <li><b>Voltaire</b>, founder: robotics and computer-science workshops for underprivileged children</li>
-  </ul>
-
-  <p class="cmd" id="writing"><b>~ $</b> <span class="typed" data-type="cat writing.txt teaching.txt">cat writing.txt teaching.txt</span></p>
-  <ul class="list reveal">
     <li><b>Editor</b>, The Forward Review: essays, reporting and poetry on Pakistan</li>
     <li><b>Writer</b>, Naked Punch Review</li>
     <li><b>SAT and A-Level maths</b>: 100+ students, 20+ scored 1500 or above</li>
   </ul>
 
-  <p class="cmd" id="contact"><b>~ $</b> <span class="typed" data-type="mail syed">mail syed</span></p>
-  <p class="out reveal">Have a land or water question? Write to <a href="mailto:syedmabubakar0@gmail.com">syedmabubakar0@gmail.com</a>, grab my <a href="assets/Syed_M_Abubakar_CV.pdf">CV</a>, or find me on <a href="https://github.com/localghost-127">GitHub</a> and <a href="https://www.linkedin.com/in/syed-m-abubakar-7aa453246/">LinkedIn</a>.</p>
-  <div id="shell" class="shell">
-    <div id="shell-out" class="shell-out" aria-live="polite"></div>
-    <form id="shell-form" class="cmd shell-line" autocomplete="off"><label for="shell-in"><b>~ $</b></label> <input id="shell-in" class="shell-in" spellcheck="false" autocapitalize="off" aria-label="Type a command. Try help." placeholder="type help"><span class="cursor" aria-hidden="true"></span></form>
-  </div>
-
+  <h2 class="head" id="contact">Contact</h2>
+  <p class="out">Have a land or water question? Write to <a href="mailto:syedmabubakar0@gmail.com">syedmabubakar0@gmail.com</a>, grab my <a href="assets/Syed_M_Abubakar_CV.pdf">CV</a>, or find me on <a href="https://github.com/localghost-127">GitHub</a> and <a href="https://www.linkedin.com/in/syed-m-abubakar-7aa453246/">LinkedIn</a>.</p>
   <footer class="foot"><span>Syed M. Abubakar</span><span>maps contain modified Copernicus Sentinel data</span></footer>
 </div>
 <script src="assets/dots.js?v=10"></script>
-<script src="assets/site.js?v=13"></script>
+<script src="assets/site.js?v=14"></script>
 </body>
 </html>

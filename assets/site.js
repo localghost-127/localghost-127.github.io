@@ -130,13 +130,13 @@
     var o = oc.getContext('2d'); o.drawImage(img, 0, 0, w, h);
     try { return { w: w, h: h, px: o.getImageData(0, 0, w, h).data }; } catch (e) { return null; }
   }
-  function isFlood(r, g, b) { return b > 150 && g > 120 && r < 140 && b - r > 70; }
+    function isFlood(r, g, b) { return b > 150 && g > 120 && r < 140 && b - r > 70; }
   function ready(img, cb) { if (img.complete && img.naturalWidth) cb(); else img.addEventListener('load', cb); }
 
   Array.prototype.forEach.call(document.querySelectorAll('.thumbwrap'), function (wrap) {
     var img = wrap.querySelector('img'), c = wrap.querySelector('canvas');
     ready(img, function () {
-      var S = sampleImage(img, 52); if (!S) { document.documentElement.classList.add('no-dots'); return; }
+      var S = sampleImage(img, 72); if (!S) { document.documentElement.classList.add('no-dots'); return; }
       var x2 = c.getContext('2d'), list = [];
       for (var j = 0; j < S.h; j++) for (var i = 0; i < S.w; i++) {
         var o = (j * S.w + i) * 4, R = S.px[o], G = S.px[o + 1], B = S.px[o + 2], Lm = (0.3 * R + 0.59 * G + 0.11 * B) / 255;
@@ -168,9 +168,8 @@
     var PTS = [[0,98.9],[21.4,95],[42.9,79.3],[64.3,81],[85.7,74.7],[107.1,13.1],[128.6,14.8],[150,39],[171.4,48.9],[192.9,54.8],[214.3,59],[235.7,64.9],[257.1,69],[278.6,74.5],[300,78.2]];
     var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     function day(k, add) { var d = new Date(Date.UTC(2022, 6, 1 + 12 * k + (add || 0))); return [d.getUTCDate(), MON[d.getUTCMonth()]]; }
-    var NOTES = { 0: 'Early July: the monsoon has started, but almost nothing is flooded yet.', 2: 'Late July: water starts spreading across the plain.', 5: 'The peak. Water reaches 3,863 km², and the plain west of the Indus fills.', 7: 'Late September: the water starts to drain, slowly.', 11: 'November: much of the flood is still standing, months later.', 14: 'Mid-December: 967 km² is still under water, a quarter of the peak.' };
     var sc = document.getElementById('scene'), dm2 = sc.querySelector('.dotmap'), km2 = document.getElementById('km'), win = document.getElementById('win'),
-        fname = document.getElementById('fname'), note = document.getElementById('note'), hint = document.getElementById('hint'),
+        hint = document.getElementById('hint'),
         sx = document.getElementById('sparkx'), sdot = document.getElementById('sparkdot');
     var sprite = new Image(); sprite.src = (document.querySelector('link[rel=stylesheet]').getAttribute('href') || '').split('assets/')[0] + 'assets/img/flood_windows.png';
     ready(sprite, function () {
@@ -224,9 +223,6 @@
         if (k !== last) {
           last = k; var a = day(k), b = day(k, 11);
           if (win) win.textContent = a[0] + ' ' + a[1] + ' \u2013 ' + b[0] + ' ' + b[1] + ' 2022';
-          if (fname) fname.textContent = ('0' + a[0]).slice(-2) + a[1].toLowerCase();
-          var nk = Object.keys(NOTES).map(Number).filter(function (q) { return q <= k; }).pop();
-          if (note) note.textContent = NOTES[nk];
         }
         if (hint) hint.style.opacity = w > 0.3 ? 0 : 1;
         requestAnimationFrame(frame);
@@ -243,9 +239,9 @@
     var L = function (href, text) { return '<a href="' + href + '">' + text + '</a>'; };
     var cmdsMap = {
       help: function () { return 'commands:\n  whoami        who this is\n  ls            list the work\n  open &lt;name&gt;   open a project (floods, help, uncertainty, concrete, lakes, proofs)\n  cat about.txt a little more\n  contact       how to reach me\n  github        my code\n  date          time in Islamabad\n  cv            download my CV\n  now           what I\'m working on\n  writing       where I write\n  clear         clear the screen'; },
-      whoami: function () { setTimeout(miniPortrait, 0); return '<canvas class="mini" width="1" height="1" aria-hidden="true"></canvas>Syed M. Abubakar. I work with satellite data on floods and land in Pakistan, and check how far the maps can be trusted.'; },
+      whoami: function () { setTimeout(miniPortrait, 0); return '<canvas class="mini" width="1" height="1" aria-hidden="true"></canvas>Syed M. Abubakar. I use satellites, code and maths to study land, water and cities in Pakistan: what floods, what gets built over, and who lives too far from a hospital. I also build web apps, write and teach.'; },
       ls: function () { return L(ROOT + 'projects/sindh-floods-2022/', 'sindh-floods-2022/') + '   ' + L(ROOT + 'projects/how-far-is-help/', 'how-far-is-help/') + '   ' + L(ROOT + 'projects/flood-uncertainty/', 'flood-uncertainty/') + '   ' + L(ROOT + 'projects/concrete-frontier/', 'concrete-frontier/') + '   ' + L(ROOT + 'projects/mountain-lakes-2019-2025/', 'mountain-lakes-2019-2025/') + '   ' + L(ROOT + 'projects/checked-guarantees/', 'checked-guarantees/') + '   sindh-flood-labels/ (not public yet)'; },
-      'cat about.txt': function () { return 'Floods, rivers and mountain lakes in Pakistan. Earth Engine and Python for the analysis, PyTorch for the models, and web apps so the results get used. I also edit The Forward Review and teach maths.'; },
+      'cat about.txt': function () { return 'Floods, lakes, cities and access to hospitals in Pakistan. Earth Engine and Python for the analysis, PyTorch for the models, and web apps so the results get used. I also edit The Forward Review and teach maths.'; },
       contact: function () { return L('mailto:syedmabubakar0@gmail.com', 'syedmabubakar0@gmail.com') + '   ' + L('https://www.linkedin.com/in/syed-m-abubakar-7aa453246/', 'linkedin'); },
       cv: function () { return 'download: ' + L(ROOT + 'assets/Syed_M_Abubakar_CV.pdf', 'Syed_M_Abubakar_CV.pdf'); },
       now: function () { return 'hand-labelling 93 Sentinel-1 flood chips for Sindh, to measure (and fix) why global flood models fail in Pakistan.'; },
