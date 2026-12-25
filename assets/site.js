@@ -84,46 +84,30 @@
     requestAnimationFrame(ambFrame);
   }
 
-  /* ---------- dot portrait (C5: glowing speckle in the hair, steady face) ---------- */
+  /* ---------- dot portrait (C5: glowing speckle in the hair, dots stay put) ---------- */
   var cv = document.getElementById('dots');
   if (cv && window.DOTS) {
     var ctx = cv.getContext('2d'), N = DOTS.n, raw = DOTS.d, dots = [], size = 0, start = performance.now(), running = false, visible = true;
-    for (var k = 0; k < raw.length; k += 3) dots.push({ v: raw[k] / 9, i: raw[k + 1], j: raw[k + 2], sx: Math.random(), sy: Math.random(), ph: Math.random() * 6.283, ph2: Math.random() * 6.283, ox: 0, oy: 0 });
+    for (var k = 0; k < raw.length; k += 3) dots.push({ v: raw[k] / 9, i: raw[k + 1], j: raw[k + 2], sx: Math.random(), sy: Math.random(), ph: Math.random() * 6.283, ph2: Math.random() * 6.283 });
     function resizeP() { size = fit(cv).width; }
     function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3); }
     var pm = { x: -1e4, y: -1e4 };
-    var dq = 0;
     function draw(now) {
       var cell = size / N, el = (now - start) / 1000, c = size / 2;
-      // as the hero scrolls away, the face dissolves into the radar noise; scrolling back reassembles it
-      var pr = cv.getBoundingClientRect(), qt = Math.min(1, Math.max(0, (-pr.top + pr.height * 0.15) / (pr.height * 0.9)));
-      dq += (qt - dq) * 0.1;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, size, size);
       for (var n = 0; n < dots.length; n++) {
         var d = dots[n], hx = (d.i + 0.5) * cell, hy = (d.j + 0.5) * cell, dist = Math.hypot(hx - c, hy - c) / c;
         var p = ease((el - 0.15 - dist * 0.7 - d.sx * 0.35) / 1.1);
         var x = reduce ? hx : hx + (d.sx * size - hx) * (1 - p), y = reduce ? hy : hy + (d.sy * size - hy) * (1 - p);
         var amt = 0.12 + 0.88 * Math.min(1, ss(0.38, 0.8, dist) + 0.5 * (1 - d.v) * ss(0.25, 0.55, dist));
-        // cursor: the face lights up like a scanner passes over it; only the hair scatters
-        var mx = hx - pm.x, my = hy - pm.y, md = Math.hypot(mx, my), R = size * 0.13, tx = 0, ty = 0, lit = 0;
-        if (md < R) {
-          lit = Math.pow(1 - md / R, 2);
-          var hair = ss(0.55, 0.85, amt);
-          if (md > 0.01 && hair > 0) { var fo = (1 - md / R) * size * 0.05 * hair; tx = mx / md * fo; ty = my / md * fo; }
-        }
+        // cursor: dots light up like a scanner passes over them, without moving
+        var md = Math.hypot(hx - pm.x, hy - pm.y), R = size * 0.13, lit = md < R ? Math.pow(1 - md / R, 2) : 0;
         d.lit = (d.lit || 0) + (lit - (d.lit || 0)) * 0.18;
-        d.ox += (tx - d.ox) * 0.12; d.oy += (ty - d.oy) * 0.12; x += d.ox; y += d.oy;
-        if (dq > 0.002) {
-          var dqi = Math.min(1, Math.max(0, dq * 1.6 - d.sx * 0.6)), ang = Math.atan2(hy - c + 0.01, hx - c) + (d.sy - 0.5) * 1.2;
-          x += Math.cos(ang) * dqi * size * (0.12 + 0.25 * d.sy) + Math.sin(el * 0.8 + d.ph) * dqi * 3;
-          y += Math.sin(ang) * dqi * size * (0.12 + 0.25 * d.sy) - dqi * size * 0.1;
-        }
         var f = 0.5 + 0.5 * Math.sin(el * (1.4 + d.ph2 * 0.25) + d.ph);
         var r = d.v * cell * 0.56 * (1 - 0.3 * amt + 0.55 * amt * f);
         var hot = Math.pow(f, 6) * amt, a = (0.72 + 0.28 * f) * (reduce ? p : 0.35 + 0.65 * Math.min(1, p * 1.4));
-        if (hot > 0.3 && amt > 0.5 && p >= 1 && dq < 0.05) { ctx.fillStyle = mix(0.6, 0.14 * hot); ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, 6.2832); ctx.fill(); }
+        if (hot > 0.3 && amt > 0.5 && p >= 1) { ctx.fillStyle = mix(0.6, 0.14 * hot); ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, 6.2832); ctx.fill(); }
         if (d.lit > 0.02) { r *= 1 + 0.3 * d.lit; a = Math.min(1, a + 0.3 * d.lit); }
-        if (dq > 0.002) { var fade = Math.min(1, Math.max(0, dq * 1.6 - d.sx * 0.6)); r *= 1 - 0.55 * fade; a *= 1 - 0.75 * fade; }
         ctx.fillStyle = mix(Math.min(1, hot * 0.35 + 0.75 * d.lit), a);
         ctx.beginPath(); ctx.arc(x, y, Math.max(0.35, r), 0, 6.2832); ctx.fill();
       }
