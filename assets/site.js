@@ -144,7 +144,7 @@
         x2.globalAlpha = 1;
         if (on) requestAnimationFrame(paint);
       }
-      whenVisible(wrap, function (v) { if (v && !on) { on = true; requestAnimationFrame(paint); } else if (!v) on = false; });
+      whenVisible(wrap, function (v) { if (v) setTimeout(function () { wrap.classList.add('shown'); }, 1100); if (v && !on) { on = true; requestAnimationFrame(paint); } else if (!v) on = false; });
     });
   });
 

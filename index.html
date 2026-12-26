@@ -20,7 +20,7 @@
 <meta property="og:description" content="I use satellites, code and maths to study land, water and cities in Pakistan: what floods, what gets built over, and who lives too far from a hospital.">
 <meta property="og:url" content="https://localghost-127.github.io/">
 <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="stylesheet" href="assets/site.css?v=13">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -80,25 +80,37 @@
   </section>
 
   <h2 class="head" id="work">Work</h2>
-  <div class="ls">
+  <div class="plates">
     <a class="entry" href="projects/sindh-floods-2022/">
-      <span class="thumbwrap"><img class="thumb" src="assets/img/thumb_flood.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">sindh-floods-2022/</span><span class="desc">Change detection vs a U-Net, scored against the UN's expert flood map, then traced to why global flood models fail in Pakistan.</span></span></a>
+      <span class="thumbwrap"><img class="thumb" src="assets/img/plates/flood.jpg" alt="Satellite radar map of flood water around Dadu and Manchar Lake" width="1200" height="800"><canvas aria-hidden="true"></canvas></span>
+      <h3 class="name">Can you map a flood through the clouds?</h3>
+      <span class="desc">Yes, with radar. My model found 94% of the flood that the UN’s experts mapped. At its peak, about 1.2 million people were living in flooded areas.</span>
+      <span class="with">Radar, deep learning</span></a>
     <a class="entry" href="projects/how-far-is-help/">
-      <span class="thumbwrap"><img class="thumb" src="assets/img/thumb_help.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">how-far-is-help/</span><span class="desc">Minutes to the nearest hospital from everywhere people live in Sindh, and where five new ones would reach the most of them.</span></span></a>
+      <span class="thumbwrap"><img class="thumb" src="assets/img/plates/help.jpg" alt="Map of Sindh shaded by travel time to the nearest hospital" width="1200" height="800"><canvas aria-hidden="true"></canvas></span>
+      <h3 class="name">Who in Sindh lives too far from a hospital?</h3>
+      <span class="desc">Mostly people in the Thar desert and the Indus delta. Five new hospitals, in the right places, would put 365,000 more people within an hour.</span>
+      <span class="with">Routing, optimisation</span></a>
     <a class="entry" href="projects/flood-uncertainty/">
-      <span class="thumbwrap"><img class="thumb" src="assets/img/thumb_uncertainty.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">flood-uncertainty/</span><span class="desc">Calibration and conformal prediction: every pixel says how sure it is, with a guarantee I test, and show where it breaks. A paper is in the works.</span></span></a>
+      <span class="thumbwrap"><img class="thumb" src="assets/img/plates/uncertainty.jpg" alt="Flood map with the pixels it is unsure about in orange" width="1200" height="800"><canvas aria-hidden="true"></canvas></span>
+      <h3 class="name">Does a flood map know when it’s wrong?</h3>
+      <span class="desc">Only partly. Its 90% promise held overall, but on flood water it was right just 68% of the time. A paper is in the works.</span>
+      <span class="with">Statistics, deep learning</span></a>
     <a class="entry" href="projects/concrete-frontier/">
-      <span class="thumbwrap"><img class="thumb" src="assets/img/thumb_concrete.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">concrete-frontier/</span><span class="desc">Farmland turning into city around Islamabad: what two satellite maps say, and how much of it held up when checked against images.</span></span></a>
+      <span class="thumbwrap"><img class="thumb" src="assets/img/plates/concrete.jpg" alt="Map of open land around Islamabad and Rawalpindi that became built-up" width="1200" height="800"><canvas aria-hidden="true"></canvas></span>
+      <h3 class="name">How much farmland has Islamabad built over?</h3>
+      <span class="desc">Less than one popular satellite map says. Of 25 places it marked as newly built up, only 5 had really gone from open land to buildings.</span>
+      <span class="with">Land cover, image checks</span></a>
     <a class="entry" href="projects/mountain-lakes-2019-2025/">
-      <span class="thumbwrap"><img class="thumb" src="assets/img/thumb_lakes.jpg" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">mountain-lakes-2019-2025/</span><span class="desc">2,689 lakes above 2,500 m over seven summers, with a trend test that doesn't fool itself. Mostly no.</span></span></a>
+      <span class="thumbwrap"><img class="thumb" src="assets/img/plates/lakes.jpg" alt="Bar chart of total mountain lake area from 2019 to 2025" width="1200" height="800"><canvas aria-hidden="true"></canvas></span>
+      <h3 class="name">Are northern Pakistan’s mountain lakes growing?</h3>
+      <span class="desc">Not as a whole. Over seven summers I could test 363 of them for a trend: 7 grew steadily and 1 shrank.</span>
+      <span class="with">Satellite images, trend tests</span></a>
     <a class="entry" href="projects/checked-guarantees/">
-      <span class="thumbwrap"><img class="thumb" src="assets/img/thumb_proofs.png" alt=""><canvas aria-hidden="true"></canvas></span>
-      <span><span class="name">checked-guarantees/</span><span class="desc">The two proofs behind the flood and hospital projects, checked step by step by a computer in Lean 4.</span></span></a>
+      <span class="thumbwrap"><img class="thumb" src="assets/img/plates/proofs.jpg" alt="A theorem written in Lean" width="1200" height="800"><canvas aria-hidden="true"></canvas></span>
+      <h3 class="name">Can a computer check my proofs?</h3>
+      <span class="desc">Yes, both of them, line by line. It also caught a real mistake in how I had described the flood result.</span>
+      <span class="with">Lean 4, maths</span></a>
   </div>
   <p class="out dim soon">In progress: 93 hand-labelled flood images from Sindh, a flood report for a single district, rice area in Punjab, and fairer tests for models of the Indus.</p>
 
@@ -117,6 +129,6 @@
   <footer class="foot"><span>Syed M. Abubakar</span><span>maps contain modified Copernicus Sentinel data</span></footer>
 </div>
 <script src="assets/dots.js?v=10"></script>
-<script src="assets/site.js?v=16"></script>
+<script src="assets/site.js?v=17"></script>
 </body>
 </html>
