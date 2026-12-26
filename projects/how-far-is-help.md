@@ -19,6 +19,8 @@ answer: "Mostly people in the Thar desert and the Indus delta. Five new hospital
 hero: "/assets/img/help/travel_time.jpg"
 hero_alt: "Minutes to the nearest hospital across Sindh, with the free hospital map and with the missing hospitals added"
 hero_kind: full
+try_url: /hospital-map/
+try_text: "Try the live map"
 ---
 
 ## In short

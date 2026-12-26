@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How far is the nearest hospital? · Syed M. Abubakar</title>
+<meta name="description" content="Tap anywhere in Sindh to see the quickest route to a hospital, or place five new hospitals and see how many people they reach.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="theme-color" content="#12181b">
+<meta property="og:title" content="How far is the nearest hospital?">
+<meta property="og:description" content="Tap anywhere in Sindh to see the quickest route to a hospital, or place five new ones and see who they reach.">
+<meta property="og:image" content="https://localghost-127.github.io/assets/img/plates/help.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/site.css?v=14">
+<link rel="stylesheet" href="map.css?v=1">
+</head>
+<body class="mapper">
+<header class="bar">
+  <a class="host" href="/">syed@<b>localghost-127</b>:~</a>
+  <nav><a href="/#work">Work</a><a href="/projects/how-far-is-help/">About this project</a></nav>
+</header>
+<main>
+  <section class="stage">
+    <canvas id="map" aria-label="Map of Sindh shaded by travel time to the nearest hospital. Use the example buttons if you can't click the map."></canvas>
+    <div class="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="home" aria-label="Show all of Sindh">All</button></div>
+    <div class="key" aria-label="Minutes to the nearest hospital"><i style="background:#d6f1fa">15</i><i style="background:#96d9f0">30</i><i style="background:#38c5ec">60</i><i style="background:#1f8ab0;color:#fff">120</i><i style="background:#1a5a74;color:#fff">240</i><span>minutes</span></div>
+  </section>
+  <section class="side">
+    <h1>How far is the nearest hospital?</h1>
+    <div class="modes" role="group" aria-label="What a tap does">
+      <button id="m-find" aria-pressed="true">Find the nearest</button><button id="m-build" aria-pressed="false">Build new ones</button>
+    </div>
+    <div id="say" aria-live="polite"><p>Loading the road map…</p></div>
+    <div id="try" class="try"></div>
+    <p class="small">Assumes a vehicle is waiting at the road, there’s no traffic, and every hospital is open. Real trips take longer. Hospitals are from OpenStreetMap, plus 45 I added in large towns where official counts say one is missing from it. <a href="/projects/how-far-is-help/">How it works and where it’s weak</a></p>
+    <p class="small">Roads and hospitals © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. People: WorldPop 2020.</p>
+  </section>
+</main>
+<script src="map.js?v=1"></script>
+</body>
+</html>

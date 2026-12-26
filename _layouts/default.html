@@ -31,6 +31,7 @@
   <header class="lead">
     <h1>{{ page.question | default: page.title }}</h1>
     <p class="lede">{{ page.answer | default: page.description }}</p>
+    {% if page.try_url %}<p><a class="try-it" href="{{ page.try_url | relative_url }}">{{ page.try_text }}</a></p>{% endif %}
     {% if page.repo %}<p class="case-links"><a href="{{ page.repo }}">Code and data on GitHub</a></p>{% endif %}
   </header>
   {% if page.hero %}<img class="lead-pic {{ page.hero_kind }}" src="{{ page.hero }}" alt="{{ page.hero_alt }}">{% endif %}
