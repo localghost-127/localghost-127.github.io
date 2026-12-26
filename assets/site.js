@@ -43,14 +43,8 @@
   window.addEventListener('hashchange', onScroll);
   check();
 
-  /* ---------- ambient radar-noise field + cursor trail ---------- */
+  /* ---------- ambient radar-noise field ---------- */
   var amb = document.getElementById('ambient');
-  var mouse = { x: -1e4, y: -1e4, moved: 0 }, trail = [];
-  window.addEventListener('pointermove', function (e) {
-    mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = performance.now();
-    if (e.pointerType !== 'touch') trail.push({ x: e.clientX, y: e.clientY, t: performance.now(), j: Math.random() });
-    if (trail.length > 60) trail.shift();
-  }, { passive: true });
   if (amb) {
     var actx = amb.getContext('2d'), W = 0, H = 0, grid = [], GAP = 24, last = 0, small = window.innerWidth < 700;
     function buildAmb() {
@@ -72,13 +66,6 @@
         var hot = patch > 0.82 && f > 0.93;
         actx.fillStyle = hot ? mix(1, 0.5) : mix(0, a);
         actx.beginPath(); actx.arc(d.x, d.y, hot ? 1.3 : 0.9, 0, 6.2832); actx.fill();
-      }
-      // cursor trail: dots that fade like a wake
-      for (var k = trail.length - 1; k >= 0; k--) {
-        var p = trail[k], age = (now - p.t) / 700;
-        if (age > 1) { trail.splice(k, 1); continue; }
-        actx.fillStyle = mix(1, 0.55 * (1 - age));
-        actx.beginPath(); actx.arc(p.x + (p.j - 0.5) * 6 * age, p.y + age * 10, 1.8 * (1 - age) + 0.4, 0, 6.2832); actx.fill();
       }
     }
     requestAnimationFrame(ambFrame);
