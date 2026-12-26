@@ -120,31 +120,68 @@
     function isFlood(r, g, b) { return b > 150 && g > 120 && r < 140 && b - r > 70; }
   function ready(img, cb) { if (img.complete && img.naturalWidth) cb(); else img.addEventListener('load', cb); }
 
+  /* ---------- project pictures: a short preview in dots, then the real picture; hovering plays it again ---------- */
+  var MONTHS = ['1 Jul', '13 Jul', '25 Jul', '6 Aug', '18 Aug', '30 Aug', '11 Sep', '23 Sep', '5 Oct'];
+  var PREVIEW = {
+    // the flood, one 12-day radar pass at a time
+    flood: { time: 4600, sprite: 'assets/img/flood_windows.png', label: function (p) { return MONTHS[Math.min(8, Math.floor(p * 9))] + ' 2022'; },
+      dot: function (d, p, S) {
+        var k = Math.min(8, Math.floor(p * 9)), rows = S.sprite.h / 16, r = Math.min(rows - 1, Math.floor((270 + d.y * 400) / 790 * rows)), x = Math.min(S.sprite.w - 1, Math.floor(d.x * S.sprite.w));
+        if (S.sprite.px[(((k + 1) * rows + r) * S.sprite.w + x) * 4] > 90) return ['rgb(56,197,236)', 1];
+        return [d.cyan ? 'rgb(120,126,127)' : d.c, 1];
+      } },
+    // spreading out from every hospital
+    help: { time: 3600, label: function (p) { return ['15 minutes', '30 minutes', '1 hour', '2 hours', '4 hours', '4 hours'][Math.min(5, Math.floor(p * 6))]; },
+      dot: function (d, p) { if (d.L < 0.12) return null; var k = d.L > 0.79 ? 0 : d.L > 0.62 ? 1 : d.L > 0.47 ? 2 : d.L > 0.32 ? 3 : d.L > 0.2 ? 4 : 5; return [d.c, 0.12 + 0.88 * ss(0, 0.05, p - (k + d.j * 0.5) / 6)]; } },
+    // the unsure places can't make up their mind
+    uncertainty: { time: 3800, label: function (p) { return p < 0.72 ? 'water or land?' : 'orange: not sure'; },
+      dot: function (d, p, S, now) { if (!d.orange || p > 0.72 + d.j * 0.15) return [d.c, 1]; return [Math.sin(now / 1000 * (4 + d.j * 5) + d.p) > 0 ? 'rgb(56,197,236)' : 'rgb(64,68,78)', 1]; } },
+    // built in 2017, then what the yearly map adds
+    concrete: { time: 3400, label: function (p) { return p < 0.3 ? 'built by 2017' : 'added by 2022'; },
+      dot: function (d, p) { return d.cyan ? [d.c, ss(0, 0.1, p - 0.3 - d.j * 0.5)] : [d.c, 1]; } },
+    lakes: { time: 3200, dot: function (d, p) { return [d.c, d.L < 0.12 ? 0 : ss(0, 0.05, p - d.x * 0.62 - (1 - d.y) * 0.2)]; } },
+    // typed out, line by line
+    proofs: { time: 3600, typed: true }
+  };
   Array.prototype.forEach.call(document.querySelectorAll('.thumbwrap'), function (wrap) {
-    var img = wrap.querySelector('img'), c = wrap.querySelector('canvas');
+    var img = wrap.querySelector('img'), c = wrap.querySelector('canvas'), P = PREVIEW[img.src.split('/').pop().split('.')[0]];
+    if (!P || reduce) { wrap.classList.add('shown'); return; }
     ready(img, function () {
-      var S = sampleImage(img, 72); if (!S) { document.documentElement.classList.add('no-dots'); return; }
-      var x2 = c.getContext('2d'), list = [];
-      for (var j = 0; j < S.h; j++) for (var i = 0; i < S.w; i++) {
-        var o = (j * S.w + i) * 4, R = S.px[o], G = S.px[o + 1], B = S.px[o + 2], Lm = (0.3 * R + 0.59 * G + 0.11 * B) / 255;
-        list.push({ i: i, j: j, L: Lm, c: 'rgb(' + Math.min(255, R * 1.15 + 12 | 0) + ',' + Math.min(255, G * 1.15 + 12 | 0) + ',' + Math.min(255, B * 1.15 + 12 | 0) + ')', fl: isFlood(R, G, B), p: Math.random() * 6.283, q: 0.8 + Math.random() });
+      var S = sampleImage(img, 104); if (!S) { wrap.classList.add('shown'); return; }
+      var g = c.getContext('2d'), list = [], playing = false, start = 0, seen = false, inView = false;
+      for (var n = 0; n < S.w * S.h; n++) {
+        var o = n * 4, R = S.px[o], G = S.px[o + 1], B = S.px[o + 2];
+        list.push({ i: n % S.w, j0: n / S.w | 0, x: (n % S.w) / S.w, y: (n / S.w | 0) / S.h, L: (0.3 * R + 0.59 * G + 0.11 * B) / 255, c: 'rgb(' + Math.min(255, R * 1.1 + 8 | 0) + ',' + Math.min(255, G * 1.1 + 8 | 0) + ',' + Math.min(255, B * 1.1 + 8 | 0) + ')',
+          cyan: B - R > 42 && G - R > 25, orange: R > 170 && B < 110, j: Math.random(), p: Math.random() * 6.283 });
       }
-      var on = false;
       function paint(now) {
-        var r = c.getBoundingClientRect(); if (c.width !== Math.round(r.width * DPR)) fit(c);
-        var cell = r.width / S.w, t = now / 1000;
-        x2.setTransform(DPR, 0, 0, DPR, 0, 0); x2.fillStyle = GROUND; x2.fillRect(0, 0, r.width, r.height);
-        for (var n = 0; n < list.length; n++) {
-          var d = list[n], f = 0.5 + 0.5 * Math.sin(t * d.q + d.p);
-          var rad = cell * 0.62 * (0.45 + 0.55 * Math.min(1, d.L * 1.4)) * (d.fl ? 0.92 + 0.16 * f : 0.96 + 0.06 * f);
-          x2.globalAlpha = d.fl ? 0.85 + 0.15 * f : 0.9;
-          x2.fillStyle = d.c;
-          x2.beginPath(); x2.arc((d.i + 0.5) * cell, (d.j + 0.5) * cell, rad, 0, 6.2832); x2.fill();
+        if (!playing) return;
+        var r = c.getBoundingClientRect(), p = Math.min(1, (now - start) / P.time); if (c.width !== Math.round(r.width * DPR)) fit(c);
+        g.setTransform(DPR, 0, 0, DPR, 0, 0); g.globalAlpha = 1;
+        if (P.typed) {
+          // 6 lines in the middle of the picture; cover what hasn't been typed yet
+          g.clearRect(0, 0, r.width, r.height); g.fillStyle = GROUND;
+          var top = r.height * 0.207, lh = r.height * 0.0975, at = Math.min(6, p * 6.6), l = Math.floor(at), xx = r.width * (0.09 + 0.6 * (at - l));
+          if (l < 6) { g.fillRect(0, top + (l + 1) * lh, r.width, r.height); g.fillRect(xx, top + l * lh, r.width, lh); g.fillStyle = 'rgb(56,197,236)'; g.fillRect(xx, top + (l + 0.18) * lh, r.width * 0.012, lh * 0.64); }
+        } else {
+          g.fillStyle = GROUND; g.fillRect(0, 0, r.width, r.height); var cell = r.width / S.w;
+          for (var n = 0; n < list.length; n++) {
+            var d = list[n], q = P.dot(d, p, S, now); if (!q || q[1] <= 0) continue;
+            g.globalAlpha = q[1]; g.fillStyle = q[0]; g.beginPath(); g.arc((d.i + 0.5) * cell, (d.j0 + 0.5) * cell, cell * (0.26 + 0.24 * Math.min(1, d.L * 1.5)), 0, 6.2832); g.fill();
+          }
+          g.globalAlpha = 1;
+          if (P.label) { g.font = '500 14px Plex,monospace'; var t = P.label(p), w = g.measureText(t).width; g.fillStyle = 'rgba(18,24,27,.88)'; g.fillRect(10, r.height - 38, w + 20, 28); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(t, 20, r.height - 23); }
         }
-        x2.globalAlpha = 1;
-        if (on) requestAnimationFrame(paint);
+        if (p < 1) requestAnimationFrame(paint); else { playing = false; wrap.classList.add('shown'); }
       }
-      whenVisible(wrap, function (v) { if (v) setTimeout(function () { wrap.classList.add('shown'); }, 1100); if (v && !on) { on = true; requestAnimationFrame(paint); } else if (!v) on = false; });
+      function play() { if (playing) return; playing = true; start = performance.now(); wrap.classList.remove('shown'); requestAnimationFrame(paint); }
+      function begin() {
+        // plays once most of the picture is on screen
+        if (hasIO) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; if (inView && !seen) { seen = true; play(); } }, { threshold: 0.5 }).observe(wrap); else play();
+        wrap.parentNode.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && seen) play(); });
+        playing = true; start = performance.now(); paint(start); playing = false;
+      }
+      if (P.sprite) { var sp = new Image(); sp.src = P.sprite; ready(sp, function () { S.sprite = sampleImage(sp, sp.naturalWidth); if (S.sprite) begin(); else wrap.classList.add('shown'); }); } else begin();
     });
   });
 
@@ -155,7 +192,10 @@
     ready(si, function () {
       var S = sampleImage(si, si.naturalWidth); if (!S) return;
       var g = sindh.getContext('2d'), pts = [], live = false, t0 = 0;
-      for (var n = 0; n < S.w * S.h; n++) if (S.px[n * 4]) pts.push({ x: n % S.w, y: n / S.w | 0, l: S.px[n * 4] / 255, far: S.px[n * 4 + 1] / 255, p: Math.random() * 6.283, q: 1 + Math.random() });
+      for (var n = 0; n < S.w * S.h; n++) if (S.px[n * 4]) pts.push({ site: Math.round(S.px[n * 4 + 2] / 40), x: n % S.w, y: n / S.w | 0, l: S.px[n * 4] / 255, far: S.px[n * 4 + 1] / 255, p: Math.random() * 6.283, q: 1 + Math.random() });
+      var SITES = [[90.3, 80.9], [95.3, 92], [53.2, 31.8], [31.7, 99.5], [20.3, 19.6]], REACH = [0, 130322, 219650, 283738, 336544, 365358], count = document.getElementById('count');
+      function drop(i) { return 2.6 + i * 1.15; }
+      pts.forEach(function (d) { if (d.site) { var s = SITES[d.site - 1]; d.at = drop(d.site - 1) + 0.25 + Math.hypot(d.x - s[0], d.y - s[1]) * 0.035; } });
       function paintS(now) {
         var r = sindh.getBoundingClientRect(); if (sindh.width !== Math.round(r.width * DPR)) fit(sindh);
         var cell = r.width / S.w, t = (now - t0) / 1000, pass, d, k, f;
@@ -163,11 +203,23 @@
         for (pass = 0; pass < 2; pass++) for (n = 0; n < pts.length; n++) {
           d = pts[n]; if (!!d.far !== !!pass) continue;
           k = reduce ? 1 : ss(0, 0.5, t - (pass ? 0.9 + d.p * 0.15 : d.y / S.h * 0.8)); f = 0.5 + 0.5 * Math.sin(now / 1000 * d.q + d.p);
-          g.fillStyle = pass ? 'rgba(240,166,58,' + k * (0.8 + 0.2 * f) + ')' : mix(1 - d.l * 0.75, k * (0.16 + 0.5 * d.l * d.l));
+          var got = d.at && (reduce || t > d.at);
+          g.fillStyle = pass ? (got ? 'rgba(255,255,255,' : 'rgba(240,166,58,') + k * (0.8 + 0.2 * f) + ')' : mix(1 - d.l * 0.75, k * (0.16 + 0.5 * d.l * d.l));
           g.beginPath(); g.arc((d.x + 0.5) * cell, (d.y + 0.5) * cell, cell * (pass ? (0.34 + 0.42 * d.far) * (reduce ? 1 : 0.92 + 0.14 * f) : 0.2 + 0.22 * d.l), 0, 6.2832); g.fill();
         }
+        var sum = 0;
+        for (n = 0; n < 5; n++) {
+          k = reduce ? 1 : ss(0, 0.28, t - drop(n)); if (!k) continue;
+          var X = (SITES[n][0] + 0.5) * cell, Y = (SITES[n][1] + 0.5) * cell - (1 - k) * 26, big = Math.max(11, cell * 2.5);
+          sum += (REACH[n + 1] - REACH[n]) * (reduce ? 1 : ss(0, 0.9, t - drop(n) - 0.2));
+          if (k === 1 && !reduce && t - drop(n) < 1.4) { g.strokeStyle = 'rgba(56,197,236,' + (1 - (t - drop(n)) / 1.4) + ')'; g.lineWidth = 2; g.beginPath(); g.arc(X, Y, big + (t - drop(n)) * 34, 0, 6.2832); g.stroke(); }
+          g.globalAlpha = k; g.fillStyle = GROUND; g.beginPath(); g.arc(X, Y, big + 2.5, 0, 6.2832); g.fill(); g.fillStyle = 'rgb(56,197,236)'; g.beginPath(); g.arc(X, Y, big, 0, 6.2832); g.fill();
+          g.fillStyle = GROUND; g.fillRect(X - big * 0.6, Y - big * 0.2, big * 1.2, big * 0.4); g.fillRect(X - big * 0.2, Y - big * 0.6, big * 0.4, big * 1.2); g.globalAlpha = 1;
+        }
+        if (count) { count.parentNode.style.opacity = sum ? 1 : 0; count.textContent = '+' + (Math.round(sum / 1000) * 1000).toLocaleString('en-GB'); }
         if (live && !reduce) requestAnimationFrame(paintS);
       }
+      sindh.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && performance.now() - t0 > 9500) t0 = performance.now() - 1500; });
       whenVisible(sindh, function (v) { if (v && !live) { live = true; t0 = t0 || performance.now(); requestAnimationFrame(paintS); } else if (!v) live = false; });
       window.addEventListener('resize', function () { if (!live || reduce) requestAnimationFrame(paintS); });
     });
