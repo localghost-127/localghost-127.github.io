@@ -32,7 +32,7 @@
     ctx.imageSmoothingEnabled = view.k < 0.5; ctx.globalAlpha = mode === 'build' ? 0.45 : 1;
     ctx.drawImage(base, view.x, view.y, meta.cols * view.k, meta.rows * view.k); ctx.globalAlpha = 1;
     if (view.k > fitK * 2.2) for (const h of meta.hospitals) { const [x, y] = xy(h[0]); if (x > -5 && y > -5 && x < W + 5 && y < H + 5) { dot(x, y, 4, '#12181b'); dot(x, y, 2.6, '#fff'); } }
-    if (mode === 'build') {
+    if (mode === 'build' && far) {
       const reached = new Set(sites.flatMap(s => s.hit));
       for (let i = 0; i < far.length; i++) { const [x, y] = xy(far[i]); if (x < 0 || y < 0 || x > W || y > H) continue; dot(x, y, Math.min(5, 0.8 + Math.sqrt(people[i]) * 0.13 * Math.max(1, Math.sqrt(view.k / fitK) * 0.7)), reached.has(i) ? '#fff' : '#f0a63a'); }
       sites.forEach((s, i) => { const [x, y] = xy(s.start); dot(x, y, 12, '#12181b'); dot(x, y, 10, '#38c5ec'); ctx.fillStyle = '#0b1417'; ctx.font = '600 13px Plex,monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(i + 1, x, y + 1); });
