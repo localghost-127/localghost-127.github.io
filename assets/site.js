@@ -182,9 +182,10 @@
       }
       buildBase(); window.addEventListener('resize', buildBase);
       var w = 0, target = 0, last = -1, visibleS = false;
+      // starts while the panel is still arriving, so the section itself can stay short
       function progress() {
-        var r = scrolly.getBoundingClientRect(), span = r.height - window.innerHeight;
-        return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+        var r = scrolly.getBoundingClientRect(), vh = window.innerHeight, early = vh * 0.35, span = r.height - vh + early;
+        return span > 0 ? Math.min(1, Math.max(0, (early - r.top) / span)) : 0;
       }
       function frame(now) {
         if (!visibleS) return;

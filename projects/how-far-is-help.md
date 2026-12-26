@@ -12,8 +12,13 @@ stats:
   - ["greedy vs exact best", "99.3%+"]
 stack: Python · OpenStreetMap · WorldPop · rasterio · integer programming
 repo: https://github.com/localghost-127/how-far-is-help
-next_title: flood-uncertainty/
+next_title: "Does a flood map know when it’s wrong?"
 next_url: /projects/flood-uncertainty/
+question: "Who in Sindh lives too far from a hospital?"
+answer: "Mostly people in the Thar desert and the Indus delta. Five new hospitals, in the right places, would put 365,000 more people within an hour."
+hero: "/assets/img/help/travel_time.jpg"
+hero_alt: "Minutes to the nearest hospital across Sindh, with the free hospital map and with the missing hospitals added"
+hero_kind: full
 ---
 
 ## In short
@@ -24,31 +29,10 @@ turned out to be missing whole districts, and that changes the answer to "where 
 filled the gaps, one area came out on top: eastern Tharparkar. In the 2022 flood, between a quarter and a third of people in the area I could check would have
 lost access within an hour if every flooded road was cut.
 
-## The question
-
-How long does it take people in Sindh to reach a hospital, who is furthest from one, and if the province could build a few
-more, where should they go? And how much worse did it get when the 2022 floods cut the roads?
-
-## What I did
-
-- Put every road in OpenStreetMap on a 100 m grid with a travel speed for its class. Off the road, people walk at 5 km/h. Water is
-  a barrier unless a road crosses it.
-- Computed the quickest route from every cell to its nearest hospital, and combined it with a population map.
-- Compared OpenStreetMap's hospitals with the province's own count for each district, and found large gaps. So I ran everything
-  twice: with OpenStreetMap as it is, and with 45 hospitals added in towns where the official count says there
-  should be one. Their exact locations are my assumption.
-- Chose sites for new hospitals as an integer program, which gives the provably best answer, and with a greedy method, and
-  [wrote out the proof](https://github.com/localghost-127/how-far-is-help/blob/main/notes/derivation.md) of how far apart the two can be.
-- Tested the sites again with a hospital assumed in every town.
-- Overlaid my own radar flood map of the area around Dadu and ran the routes again.
-- Varied every speed by up to ±30% in 200 runs, removed random hospitals, and compared the result with a published global map.
-
 ## What I found
 
-![Minutes to the nearest hospital](/assets/img/help/travel_time.jpg)
-
 1. **With a vehicle, most people are within an hour.** 97.3% with OpenStreetMap's hospitals and
-   98.1% with the official ones added. That still leaves 0.9 M to
+   98.1% once I add the hospitals that official counts say are missing from it. That still leaves 0.9 M to
    1.3 M people further away.
 2. **The desert and the delta are the exceptions.** In Tharparkar about a third of people are more than an hour from a hospital, in
    Thatta 87% are within one. With the official hospitals added, no other district falls below 95%.
@@ -81,6 +65,20 @@ more, where should they go? And how much worse did it get when the 2022 floods c
    still wade or take a boat, the total loss falls to 250,000 (official hospitals added); with my
    more generous flood map and OpenStreetMap's hospitals it rises to 1,708,000. I can't narrow that range
    without knowing which roads stayed open.
+
+## How I did it
+
+- Put every road in OpenStreetMap on a 100 m grid with a travel speed for its class. Off the road, people walk at 5 km/h. Water is
+  a barrier unless a road crosses it.
+- Computed the quickest route from every cell to its nearest hospital, and combined it with a population map.
+- Compared OpenStreetMap's hospitals with the province's own count for each district, and found large gaps. So I ran everything
+  twice: with OpenStreetMap as it is, and with 45 hospitals added in towns where the official count says there
+  should be one. Their exact locations are my assumption.
+- Chose sites for new hospitals as an integer program, which gives the provably best answer, and with a greedy method, and
+  [wrote out the proof](https://github.com/localghost-127/how-far-is-help/blob/main/notes/derivation.md) of how far apart the two can be.
+- Tested the sites again with a hospital assumed in every town.
+- Overlaid my own radar flood map of the area around Dadu and ran the routes again.
+- Varied every speed by up to ±30% in 200 runs, removed random hospitals, and compared the result with a published global map.
 
 ## Limits
 

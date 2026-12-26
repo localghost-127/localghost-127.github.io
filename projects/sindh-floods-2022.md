@@ -11,27 +11,22 @@ stats:
   - [still flooded in late December, "967 km²"]
 stack: Sentinel-1 · Google Earth Engine · PyTorch · WorldPop
 repo: https://github.com/localghost-127/sindh-flood-mapping-2022
-next_title: how-far-is-help/
+next_title: "Who in Sindh lives too far from a hospital?"
 next_url: /projects/how-far-is-help/
+question: "Can you map a flood through the clouds?"
+answer: "Yes, with radar. My model found 94% of the flood that the UN’s experts mapped. At its peak, about 1.2 million people were living in flooded areas."
+hero: "https://raw.githubusercontent.com/localghost-127/sindh-flood-mapping-2022/main/docs/figures/flood_extent_2022.gif"
+hero_alt: "Flood extent every 12 days, July to December 2022"
+hero_kind: full
 ---
 
-![Flood extent every 12 days, July to December 2022](https://raw.githubusercontent.com/localghost-127/sindh-flood-mapping-2022/main/docs/figures/flood_extent_2022.gif)
+## In short
 
-**In short:** I mapped the 2022 Sindh floods from satellite radar with two methods, a classic change-detection
+I mapped the 2022 Sindh floods from satellite radar with two methods, a classic change-detection
 rule and a deep-learning model (U-Net), and checked both against the UN's expert flood map. The U-Net found
 **94% of the mapped flood** (IoU 0.82), compared with 75% for change detection (IoU 0.72). More importantly, I
 worked out *where* and *why* each method goes wrong. That pointed to a real gap: global flood models have almost
 no training data that looks like Pakistan.
-
-| | |
-|---|---|
-| Peak flooded area | **3,863 km²** (30 Aug – 10 Sep 2022) |
-| Still under water in late December | **967 km²**, a quarter of the peak |
-| People living in flooded areas at the peak | **about 1.2 million** |
-| People in areas flooded for ~3 months or more | **about 430,000**, 265,000 of them in Dadu |
-| U-Net vs UN expert map | IoU 0.82, recall 94% |
-
----
 
 ## The problem
 
@@ -42,29 +37,6 @@ main tool for mapping floods as they happen.
 But a flood map is only useful if you know how far to trust it. A map that misses flooded villages, or marks
 dry desert as water, sends help to the wrong places. So the question I set myself wasn't just *"can I map the
 flood?"* but *"how good is the map, where does it fail, and why?"*
-
-## What I did
-
-**1. Change detection.** For each 12-day window from July to December, I compared radar backscatter against a
-pre-flood baseline (May–June). A pixel counts as flooded if it darkened by more than 3 dB *and* is dark in absolute
-terms (below −16 dB). Permanent rivers and lakes, and slopes steeper than 5°, are masked out.
-
-**2. A U-Net.** I trained a deep-learning segmentation model (U-Net with a ResNet-34 encoder) on Sen1Floods11, a
-public dataset of hand-labelled flood images from around the world. It works from a single post-flood radar image,
-with no "before" image needed.
-
-**3. Validation against three independent references:**
-
-- **Labelled test data:** Sen1Floods11's held-out test set, plus a whole flood event (Bolivia) the model never saw.
-- **The UN's expert map:** UNOSAT's flood extent for Sindh on 31 August 2022, rasterised to 10 m and compared only
-  where it was cloud-free and actually analysed (2,118 km²).
-- **Sentinel-2 optical imagery:** to check, zone by zone, what the disputed pixels really were.
-
-**4. Who was in the water.** I overlaid the flood maps on WorldPop population estimates to count how many people
-lived in flooded areas in each window and how long their area stayed under water.
-
-The code is packaged with 35 automated tests and runs on GitHub Actions: one command recomputes every number
-quoted in the write-up from the data, and fails if they disagree.
 
 ## What I found
 
@@ -114,6 +86,29 @@ million people lived in flooded areas at the peak, and about 430,000 lived in ar
 more.
 
 ![People living in flood water by window and duration](https://raw.githubusercontent.com/localghost-127/sindh-flood-mapping-2022/main/docs/figures/exposure_2022.png)
+
+## How I did it
+
+**1. Change detection.** For each 12-day window from July to December, I compared radar backscatter against a
+pre-flood baseline (May–June). A pixel counts as flooded if it darkened by more than 3 dB *and* is dark in absolute
+terms (below −16 dB). Permanent rivers and lakes, and slopes steeper than 5°, are masked out.
+
+**2. A U-Net.** I trained a deep-learning segmentation model (U-Net with a ResNet-34 encoder) on Sen1Floods11, a
+public dataset of hand-labelled flood images from around the world. It works from a single post-flood radar image,
+with no "before" image needed.
+
+**3. Validation against three independent references:**
+
+- **Labelled test data:** Sen1Floods11's held-out test set, plus a whole flood event (Bolivia) the model never saw.
+- **The UN's expert map:** UNOSAT's flood extent for Sindh on 31 August 2022, rasterised to 10 m and compared only
+  where it was cloud-free and actually analysed (2,118 km²).
+- **Sentinel-2 optical imagery:** to check, zone by zone, what the disputed pixels really were.
+
+**4. Who was in the water.** I overlaid the flood maps on WorldPop population estimates to count how many people
+lived in flooded areas in each window and how long their area stayed under water.
+
+The code is packaged with 35 automated tests and runs on GitHub Actions: one command recomputes every number
+quoted in the write-up from the data, and fails if they disagree.
 
 ## Limits, stated plainly
 

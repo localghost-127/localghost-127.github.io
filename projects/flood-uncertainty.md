@@ -5,15 +5,20 @@ description: "Calibration and conformal prediction for my Sindh flood model: eve
 permalink: /projects/flood-uncertainty/
 thumb: /assets/img/thumb_uncertainty.jpg
 stats:
-  - [test pixels covered by 90% sets, "0.900 (0.87–0.92)"]
-  - [test water pixels covered, "0.679"]
-  - ["calibration error (test)", "0.018 → 0.013"]
-  - ["uncertain: foothills vs riverbed", "48% vs 22%"]
-  - ["uncertain: disagree vs agree with UN map", "68% vs 22%"]
+  - ["right overall, aiming for 90%", "90%"]
+  - ["right on flood water", "68%"]
+  - ["unsure in the foothills vs the riverbed", "48% vs 22%"]
+  - ["unsure where it disagrees vs agrees with the UN", "68% vs 22%"]
 stack: PyTorch · NumPy · conformal prediction · bootstrap · Sentinel-1
 repo: https://github.com/localghost-127/sindh-flood-mapping-2022/tree/stage2d-uncertainty
-next_title: concrete-frontier/
+next_title: "How much farmland has Islamabad built over?"
 next_url: /projects/concrete-frontier/
+question: "Does a flood map know when it’s wrong?"
+answer: "Only partly. Its 90% promise held overall, but on flood water it was right just 68% of the time. A paper is in the works."
+hero: "/assets/img/plates/uncertainty.jpg"
+hero_alt: "Flood map of part of Dadu district: blue is water, orange is where the map is unsure"
+hero_kind: crop
+hero_note: "Blue is water. Orange is where the map isn’t sure."
 ---
 
 ## In short
@@ -24,29 +29,6 @@ and wrapped the model in conformal prediction so every pixel gets a set of label
 pixels hid poor coverage of water, and the guarantee says nothing about any one event, so the six Pakistan chips
 can't confirm or rule out a failure there. On the Sindh scene, how I set the guarantee decided where the map admits
 doubt. One version put it where the model is known to fail; the other didn't.
-
-## The question
-
-A flood map that matches the expert reference with an IoU of 0.82 is still wrong somewhere, and a responder looking
-at it can't tell where. Can the map say how sure it is, in a way that can be checked rather than taken on trust? And
-where does that confidence stop being honest?
-
-## What I did
-
-- Took the three U-Nets from the previous stage (same recipe, three random seeds, Sentinel-1 VV + VH), reloaded them
-  and checked they reproduce their earlier scores exactly.
-- Measured **calibration** on the Sen1Floods11 test split, on Bolivia (an event the model never saw) and on the six
-  Pakistan test chips: reliability curves, expected calibration error, Brier score and log loss. Then fitted
-  **temperature scaling** on the validation split only, and compared it with averaging the three seeds.
-- Built **conformal prediction sets** at 90% and 95% three ways: pooling all validation pixels; separately for water
-  and dry pixels; and per chip. Neighbouring pixels are correlated, so pixels can't be treated as exchangeable, but
-  whole chips, randomly split between validation and test, can.
-- Put a **chip-level bootstrap interval** on every coverage number, because with 6 or 15 chips a single number can
-  mislead.
-- Ran the ensemble on the Sindh post-event radar image (30 Aug – 11 Sep 2022) and compared its uncertainty with
-  three zones from earlier work and with UNOSAT's expert map.
-- Wrote the coverage proof out by hand ([derivation](https://github.com/localghost-127/sindh-flood-mapping-2022/blob/stage2d-uncertainty/notes/stage2d_derivation.md)) and put every headline number
-  under a test, so the repository fails its checks if the text and the data disagree.
 
 ## What I found
 
@@ -77,6 +59,23 @@ where does that confidence stop being honest?
    the pixels where my map and UNOSAT disagree, against 21.8% where they agree. Per-class sets do the opposite: their
    water threshold is so lenient that nothing the model calls water is ever marked uncertain, and they mark
    disagreements less often than agreements (7.0% vs 9.6%).
+
+## How I did it
+
+- Took the three U-Nets from the previous stage (same recipe, three random seeds, Sentinel-1 VV + VH), reloaded them
+  and checked they reproduce their earlier scores exactly.
+- Measured **calibration** on the Sen1Floods11 test split, on Bolivia (an event the model never saw) and on the six
+  Pakistan test chips: reliability curves, expected calibration error, Brier score and log loss. Then fitted
+  **temperature scaling** on the validation split only, and compared it with averaging the three seeds.
+- Built **conformal prediction sets** at 90% and 95% three ways: pooling all validation pixels; separately for water
+  and dry pixels; and per chip. Neighbouring pixels are correlated, so pixels can't be treated as exchangeable, but
+  whole chips, randomly split between validation and test, can.
+- Put a **chip-level bootstrap interval** on every coverage number, because with 6 or 15 chips a single number can
+  mislead.
+- Ran the ensemble on the Sindh post-event radar image (30 Aug – 11 Sep 2022) and compared its uncertainty with
+  three zones from earlier work and with UNOSAT's expert map.
+- Wrote the coverage proof out by hand ([derivation](https://github.com/localghost-127/sindh-flood-mapping-2022/blob/stage2d-uncertainty/notes/stage2d_derivation.md)) and put every headline number
+  under a test, so the repository fails its checks if the text and the data disagree.
 
 ## Limits
 

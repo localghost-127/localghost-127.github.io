@@ -11,28 +11,22 @@ stats:
   - [lakes within 2 km of a glacier, "58%"]
 stack: Sentinel-2 · Google Earth Engine · Python · GLIMS
 repo: https://github.com/localghost-127/sindh-flood-mapping-2022/blob/main/notes/stage3.md
-next_title: checked-guarantees/
+next_title: "Can a computer check my proofs?"
 next_url: /projects/checked-guarantees/
+question: "Are northern Pakistan’s mountain lakes growing?"
+answer: "Not as a whole. Over seven summers I could test 363 of them for a trend: 7 grew steadily and 1 shrank."
+hero: "/assets/img/stage3_lakes.png"
+hero_alt: "High-mountain lake area per year and the lakes with a clear trend"
+hero_kind: full
 ---
 
-![High-mountain lake area per year and the lakes with a clear trend](https://raw.githubusercontent.com/localghost-127/sindh-flood-mapping-2022/main/docs/figures/stage3_lakes.png)
+## In short
 
-**In short:** I mapped every lake above 2,500 m in a box over northern Pakistan for seven late summers
+I mapped every lake above 2,500 m in a box over northern Pakistan for seven late summers
 (2019–2025) and tested each one for a trend. The headline is a careful *no*: there is **no overall trend** in lake
 area, and once you correct for testing hundreds of lakes at once, only **7 lakes grow steadily and 1 shrinks**.
 The useful output isn't a dramatic claim. It's a repeatable inventory with a stated precision, and a short list of
 lakes worth a closer look.
-
-| | |
-|---|---|
-| Lakes mapped | **2,689** water bodies above 2,500 m |
-| Total late-summer water | 68–87 km² a year |
-| Overall trend | none (p = 0.32) |
-| Lakes tested for a trend | 363 |
-| Steady trends after correction | **7 growing, 1 shrinking** |
-| Lakes within 2 km of a glacier | 58% |
-
----
 
 ## The question
 
@@ -43,26 +37,6 @@ question matters: **are the region's mountain lakes growing, and which ones?**
 The trap is that satellite lake maps are noisy. A lake can look smaller one year just because it was frozen,
 snow-covered or under cloud when the images were taken. Comparing two years, or eyeballing a map, can easily
 produce a frightening trend that isn't real.
-
-## What I did
-
-**1. Map water every late summer.** For each year from 2019 to 2025, I built a cloud-free Sentinel-2 composite for
-1 August – 15 October, when lakes are most likely to be ice-free, and marked water with two water indices plus rules
-to exclude snow, steep slopes and ground below 2,500 m.
-
-**2. Define lakes once, then measure them every year.** A lake is any patch of at least 0.01 km² that is water
-in *any* year. Its area is then measured in each year, so the same lake is tracked consistently through time.
-
-**3. Test each lake properly.** I fitted a trend to each lake with enough data (363 lakes of at least 0.05 km²,
-seen in six or more years). Testing 363 lakes at once guarantees some false alarms by chance, so a trend only
-counts if it survives a **false-discovery-rate correction** (Benjamini–Hochberg, 10%).
-
-**4. Separate glacier-adjacent lakes.** Using glacier outlines (GLIMS), I flagged lakes within 2 km of a mapped
-glacier and repeated the analysis for that subset.
-
-**5. Check the method on known lakes.** Spot checks matched expectations: Satpara reservoir and Sheosar Lake on the
-Deosai plateau come out far from glaciers, Karambar and Borith lakes close to them. When I found the first version
-missed Borith Lake entirely, I loosened the water thresholds and reran.
 
 ## What I found
 
@@ -88,6 +62,26 @@ which is exactly why comparing just two years is unreliable.
 Of the 8 lakes with steady trends, 4 are within 2 km of a glacier. One lake appears from nothing: no water in 2019,
 0.06 km² by 2025. It sits 4.4 km from the nearest mapped glacier, so it's probably not glacial, but it needs
 checking against imagery before anyone calls it anything.
+
+## How I did it
+
+**1. Map water every late summer.** For each year from 2019 to 2025, I built a cloud-free Sentinel-2 composite for
+1 August – 15 October, when lakes are most likely to be ice-free, and marked water with two water indices plus rules
+to exclude snow, steep slopes and ground below 2,500 m.
+
+**2. Define lakes once, then measure them every year.** A lake is any patch of at least 0.01 km² that is water
+in *any* year. Its area is then measured in each year, so the same lake is tracked consistently through time.
+
+**3. Test each lake properly.** I fitted a trend to each lake with enough data (363 lakes of at least 0.05 km²,
+seen in six or more years). Testing 363 lakes at once guarantees some false alarms by chance, so a trend only
+counts if it survives a **false-discovery-rate correction** (Benjamini–Hochberg, 10%).
+
+**4. Separate glacier-adjacent lakes.** Using glacier outlines (GLIMS), I flagged lakes within 2 km of a mapped
+glacier and repeated the analysis for that subset.
+
+**5. Check the method on known lakes.** Spot checks matched expectations: Satpara reservoir and Sheosar Lake on the
+Deosai plateau come out far from glaciers, Karambar and Borith lakes close to them. When I found the first version
+missed Borith Lake entirely, I loosened the water thresholds and reran.
 
 ## Limits, stated plainly
 

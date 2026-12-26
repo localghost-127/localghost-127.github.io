@@ -11,8 +11,13 @@ stats:
   - ["axioms used", "Lean's standard three"]
 stack: Lean 4 · Mathlib · GitHub Actions
 repo: https://github.com/localghost-127/checked-guarantees
-next_title: sindh-floods-2022/
+next_title: "Can you map a flood through the clouds?"
 next_url: /projects/sindh-floods-2022/
+question: "Can a computer check my proofs?"
+answer: "Yes, both of them, line by line. It also caught a real mistake in how I had described the flood result."
+hero: "/assets/img/plates/proofs.jpg"
+hero_alt: "The greedy bound written as a theorem in Lean"
+hero_kind: crop
 ---
 
 ## In short
