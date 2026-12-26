@@ -15,9 +15,7 @@ next_title: "Who in Sindh lives too far from a hospital?"
 next_url: /projects/how-far-is-help/
 question: "Can you map a flood through the clouds?"
 answer: "Yes, with radar. My model found 94% of the flood that the UN’s experts mapped. At its peak, about 1.2 million people were living in flooded areas."
-hero: "https://raw.githubusercontent.com/localghost-127/sindh-flood-mapping-2022/main/docs/figures/flood_extent_2022.gif"
-hero_alt: "Flood extent every 12 days, July to December 2022"
-hero_kind: full
+hero_include: flood-scroll
 ---
 
 ## In short

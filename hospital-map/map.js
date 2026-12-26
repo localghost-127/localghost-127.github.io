@@ -98,6 +98,8 @@
   $('m-find').onclick = () => setMode('find'); $('m-build').onclick = () => setMode('build');
   $('in').onclick = () => zoom(1.7); $('out').onclick = () => zoom(1 / 1.7); $('home').onclick = whole;
 
+  if (location.hash === '#build') setMode('build');
+
   const P = new Map(); let moved = 0, spread = 0;
   const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); P.set(e.pointerId, at(e)); if (P.size === 1) moved = 0; else moved = 99; spread = 0; });

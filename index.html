@@ -20,7 +20,7 @@
 <meta property="og:description" content="I use satellites, code and maths to study land, water and cities in Pakistan: what floods, what gets built over, and who lives too far from a hospital.">
 <meta property="og:url" content="https://localghost-127.github.io/">
 <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=14">
+<link rel="stylesheet" href="assets/site.css?v=15">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -48,34 +48,14 @@
     </figure>
   </section>
 
-  <h2 class="head">The 2022 flood around Dadu, every 12 days</h2>
-  <section class="scrolly on" id="scrolly" aria-label="Flood water in Dadu district every 12 days, July to December 2022">
-    <div class="sticky">
-      <div class="pass">
-        <div class="viewer">
-          <div class="scene" id="scene">
-            <img class="wet" src="assets/img/flood_map.jpg" alt="Sentinel-1 radar map of Dadu district, Sindh, with the 2022 flood water in cyan around Manchar Lake">
-            <canvas class="dotmap" aria-hidden="true"></canvas>
-            <p class="hint" id="hint">scroll to move through the 2022 monsoon</p>
-          </div>
-        </div>
-        <div class="log">
-          <figure class="spark" aria-hidden="true" style="margin:0">
-            <svg viewBox="-6 0 312 124">
-              <path class="area" d="M0,98.9 21.4,95 42.9,79.3 64.3,81 85.7,74.7 107.1,13.1 128.6,14.8 150,39 171.4,48.9 192.9,54.8 214.3,59 235.7,64.9 257.1,69 278.6,74.5 300,78.2 300,100 0,100Z"/>
-              <path class="line" pathLength="1" d="M0,98.9 21.4,95 42.9,79.3 64.3,81 85.7,74.7 107.1,13.1 128.6,14.8 150,39 171.4,48.9 192.9,54.8 214.3,59 235.7,64.9 257.1,69 278.6,74.5 300,78.2"/>
-              <line x1="0" y1="100" x2="300" y2="100" class="axis"/>
-              <line id="sparkx" x1="0" y1="6" x2="0" y2="100" class="cursorline"/>
-              <circle id="sparkdot" cx="0" cy="98.9" r="3.4" class="here"/>
-              <text x="0" y="118" class="tick">Jul</text><text x="107" y="118" class="tick" text-anchor="middle">30 Aug</text><text x="300" y="118" class="tick" text-anchor="end">Dec</text>
-            </svg>
-          </figure>
-          <div>
-            <div class="dim" id="win">1 Jul &ndash; 12 Jul 2022</div>
-            <div class="big"><span id="km">50</span> km² under water</div>
-          </div>
-        </div>
-      </div>
+  <h2 class="head">Where would you build five more hospitals?</h2>
+  <section class="play" aria-label="Live hospital map">
+    <a class="play-map" href="hospital-map/#build" tabindex="-1" aria-hidden="true"><canvas id="sindh"></canvas></a>
+    <div class="play-text">
+      <p class="play-big">915,000 people</p>
+      <p>in Sindh live more than an hour from a hospital. Each orange dot is a place where some of them live.</p>
+      <p>Put five new hospitals on the map and see how many people you reach. My best five reach 365,000.</p>
+      <p><a class="try-it" href="hospital-map/#build">Try the map</a></p>
     </div>
   </section>
 
@@ -129,6 +109,6 @@
   <footer class="foot"><span>Syed M. Abubakar</span><span>maps contain modified Copernicus Sentinel data</span></footer>
 </div>
 <script src="assets/dots.js?v=10"></script>
-<script src="assets/site.js?v=18"></script>
+<script src="assets/site.js?v=19"></script>
 </body>
 </html>

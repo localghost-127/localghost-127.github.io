@@ -148,6 +148,31 @@
     });
   });
 
+  /* ---------- Sindh in dots: lighter is closer to a hospital, orange is over an hour away ---------- */
+  var sindh = document.getElementById('sindh');
+  if (sindh) {
+    var si = new Image(); si.src = 'assets/img/sindh_dots.png';
+    ready(si, function () {
+      var S = sampleImage(si, si.naturalWidth); if (!S) return;
+      var g = sindh.getContext('2d'), pts = [], live = false, t0 = 0;
+      for (var n = 0; n < S.w * S.h; n++) if (S.px[n * 4]) pts.push({ x: n % S.w, y: n / S.w | 0, l: S.px[n * 4] / 255, far: S.px[n * 4 + 1] / 255, p: Math.random() * 6.283, q: 1 + Math.random() });
+      function paintS(now) {
+        var r = sindh.getBoundingClientRect(); if (sindh.width !== Math.round(r.width * DPR)) fit(sindh);
+        var cell = r.width / S.w, t = (now - t0) / 1000, pass, d, k, f;
+        g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, r.width, r.height);
+        for (pass = 0; pass < 2; pass++) for (n = 0; n < pts.length; n++) {
+          d = pts[n]; if (!!d.far !== !!pass) continue;
+          k = reduce ? 1 : ss(0, 0.5, t - (pass ? 0.9 + d.p * 0.15 : d.y / S.h * 0.8)); f = 0.5 + 0.5 * Math.sin(now / 1000 * d.q + d.p);
+          g.fillStyle = pass ? 'rgba(240,166,58,' + k * (0.8 + 0.2 * f) + ')' : mix(1 - d.l * 0.75, k * (0.16 + 0.5 * d.l * d.l));
+          g.beginPath(); g.arc((d.x + 0.5) * cell, (d.y + 0.5) * cell, cell * (pass ? (0.34 + 0.42 * d.far) * (reduce ? 1 : 0.92 + 0.14 * f) : 0.2 + 0.22 * d.l), 0, 6.2832); g.fill();
+        }
+        if (live && !reduce) requestAnimationFrame(paintS);
+      }
+      whenVisible(sindh, function (v) { if (v && !live) { live = true; t0 = t0 || performance.now(); requestAnimationFrame(paintS); } else if (!v) live = false; });
+      window.addEventListener('resize', function () { if (!live || reduce) requestAnimationFrame(paintS); });
+    });
+  }
+
   /* ---------- scroll-driven flood: 15 twelve-day windows, Jul to Dec 2022 ---------- */
   var scrolly = document.getElementById('scrolly');
   if (scrolly) {
