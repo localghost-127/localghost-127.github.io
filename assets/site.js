@@ -191,35 +191,36 @@
     var si = new Image(); si.src = 'assets/img/sindh_dots.png';
     ready(si, function () {
       var S = sampleImage(si, si.naturalWidth); if (!S) return;
-      var g = sindh.getContext('2d'), pts = [], live = false, t0 = 0;
+      var g = sindh.getContext('2d'), pts = [], live = false, t0 = 0, t1 = 0;
       for (var n = 0; n < S.w * S.h; n++) if (S.px[n * 4]) pts.push({ site: Math.round(S.px[n * 4 + 2] / 40), x: n % S.w, y: n / S.w | 0, l: S.px[n * 4] / 255, far: S.px[n * 4 + 1] / 255, p: Math.random() * 6.283, q: 1 + Math.random() });
       var SITES = [[90.3, 80.9], [95.3, 92], [53.2, 31.8], [31.7, 99.5], [20.3, 19.6]], REACH = [0, 130322, 219650, 283738, 336544, 365358], count = document.getElementById('count');
-      function drop(i) { return 2.6 + i * 1.15; }
+      function drop(i) { return 0.8 + i * 1.15; } // seconds after half the map is on screen
       pts.forEach(function (d) { if (d.site) { var s = SITES[d.site - 1]; d.at = drop(d.site - 1) + 0.25 + Math.hypot(d.x - s[0], d.y - s[1]) * 0.035; } });
       function paintS(now) {
         var r = sindh.getBoundingClientRect(); if (sindh.width !== Math.round(r.width * DPR)) fit(sindh);
-        var cell = r.width / S.w, t = (now - t0) / 1000, pass, d, k, f;
+        var cell = r.width / S.w, t = (now - t0) / 1000, u = t1 ? (now - t1) / 1000 : -1, pass, d, k, f;
         g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, r.width, r.height);
         for (pass = 0; pass < 2; pass++) for (n = 0; n < pts.length; n++) {
           d = pts[n]; if (!!d.far !== !!pass) continue;
           k = reduce ? 1 : ss(0, 0.5, t - (pass ? 0.9 + d.p * 0.15 : d.y / S.h * 0.8)); f = 0.5 + 0.5 * Math.sin(now / 1000 * d.q + d.p);
-          var got = d.at && (reduce || t > d.at);
+          var got = d.at && (reduce || u > d.at);
           g.fillStyle = pass ? (got ? 'rgba(255,255,255,' : 'rgba(240,166,58,') + k * (0.8 + 0.2 * f) + ')' : mix(1 - d.l * 0.75, k * (0.16 + 0.5 * d.l * d.l));
           g.beginPath(); g.arc((d.x + 0.5) * cell, (d.y + 0.5) * cell, cell * (pass ? (0.34 + 0.42 * d.far) * (reduce ? 1 : 0.92 + 0.14 * f) : 0.2 + 0.22 * d.l), 0, 6.2832); g.fill();
         }
         var sum = 0;
         for (n = 0; n < 5; n++) {
-          k = reduce ? 1 : ss(0, 0.28, t - drop(n)); if (!k) continue;
+          k = reduce ? 1 : ss(0, 0.28, u - drop(n)); if (!k) continue;
           var X = (SITES[n][0] + 0.5) * cell, Y = (SITES[n][1] + 0.5) * cell - (1 - k) * 26, big = Math.max(11, cell * 2.5);
-          sum += (REACH[n + 1] - REACH[n]) * (reduce ? 1 : ss(0, 0.9, t - drop(n) - 0.2));
-          if (k === 1 && !reduce && t - drop(n) < 1.4) { g.strokeStyle = 'rgba(56,197,236,' + (1 - (t - drop(n)) / 1.4) + ')'; g.lineWidth = 2; g.beginPath(); g.arc(X, Y, big + (t - drop(n)) * 34, 0, 6.2832); g.stroke(); }
+          sum += (REACH[n + 1] - REACH[n]) * (reduce ? 1 : ss(0, 0.9, u - drop(n) - 0.2));
+          if (k === 1 && !reduce && u - drop(n) < 1.4) { g.strokeStyle = 'rgba(56,197,236,' + (1 - (u - drop(n)) / 1.4) + ')'; g.lineWidth = 2; g.beginPath(); g.arc(X, Y, big + (u - drop(n)) * 34, 0, 6.2832); g.stroke(); }
           g.globalAlpha = k; g.fillStyle = GROUND; g.beginPath(); g.arc(X, Y, big + 2.5, 0, 6.2832); g.fill(); g.fillStyle = 'rgb(56,197,236)'; g.beginPath(); g.arc(X, Y, big, 0, 6.2832); g.fill();
           g.fillStyle = GROUND; g.fillRect(X - big * 0.6, Y - big * 0.2, big * 1.2, big * 0.4); g.fillRect(X - big * 0.2, Y - big * 0.6, big * 0.4, big * 1.2); g.globalAlpha = 1;
         }
         if (count) { count.parentNode.style.opacity = sum ? 1 : 0; count.textContent = '+' + (Math.round(sum / 1000) * 1000).toLocaleString('en-GB'); }
         if (live && !reduce) requestAnimationFrame(paintS);
       }
-      sindh.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && performance.now() - t0 > 9500) t0 = performance.now() - 1500; });
+      sindh.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && t1 && performance.now() - t1 > 8000) t1 = performance.now(); });
+      if (hasIO) new IntersectionObserver(function (e) { if (e[0].isIntersecting && !t1) t1 = performance.now(); }, { threshold: 0.55 }).observe(sindh); else t1 = performance.now();
       whenVisible(sindh, function (v) { if (v && !live) { live = true; t0 = t0 || performance.now(); requestAnimationFrame(paintS); } else if (!v) live = false; });
       window.addEventListener('resize', function () { if (!live || reduce) requestAnimationFrame(paintS); });
     });
