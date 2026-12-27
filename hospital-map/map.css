@@ -44,3 +44,4 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 390px}
   #say{order:3;padding:16px 16px 0;min-height:130px}#say .big{font-size:40px}.try{order:4;margin:6px 16px 22px}.fine{order:5;padding:0 16px 20px}
 }
 .key[hidden]{display:none}
+@media (max-width:370px){.mapper .bar{flex-wrap:wrap}.mapper .bar nav a:first-child{margin-left:0}.mapper .modes button{padding:0 6px;font-size:13px}}
