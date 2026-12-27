@@ -64,6 +64,14 @@ function dry(cell) {
   }
   return -1;
 }
+/* Everywhere reached, shrunk to 400 m squares: minutes + 1 in each, 0 where it can't be reached in time. */
+function area() {
+  const S = 4, { cols } = M; let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
+  for (const c of touched) { const y = (c / cols) | 0, x = c - y * cols; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  x0 = (x0 / S) | 0; y0 = (y0 / S) | 0; const w = ((x1 / S) | 0) - x0 + 1, h = ((y1 / S) | 0) - y0 + 1, mins = new Uint8Array(w * h);
+  for (const c of touched) { const y = (c / cols) | 0, x = c - y * cols, i = (((y / S) | 0) - y0) * w + ((x / S) | 0) - x0, t = Math.min(60, time[c]) + 1; if (!mins[i] || t < mins[i]) mins[i] = t; }
+  return { x: x0 * S, y: y0 * S, w, h, size: S, mins };
+}
 async function load() {
   M = await (await fetch('data/meta.json')).json();
   const [c, g, p] = await Promise.all(['classes', 'gap', 'people'].map(bytes));
@@ -77,7 +85,14 @@ async function load() {
   postMessage({ type: 'ready', far, people: farPeople });
 }
 onmessage = e => {
-  const { type, id, cell } = e.data, start = dry(cell);
+  const { type, id, cell } = e.data;
+  if (type === 'score') {
+    const got = new Set();
+    for (const c of e.data.cells) { const s = dry(c); if (s < 0) continue; search(s, 60, false); M.far.forEach((f, i) => { if (time[f] <= 60) got.add(i); }); }
+    let total = 0; got.forEach(i => { total += farPeople[i]; });
+    return postMessage({ type, total });
+  }
+  const start = dry(cell);
   if (start < 0) return postMessage({ type, id, water: true });
   if (type === 'nearest') {
     const end = search(start, Infinity, true);
@@ -92,8 +107,8 @@ onmessage = e => {
     postMessage({ type, id, start, end, minutes: time[end], road, foot, path: Int32Array.from(path) });
   } else {
     search(start, 60, false);
-    const hit = []; M.far.forEach((c, i) => { if (time[c] <= 60) hit.push(i); });
-    postMessage({ type, id, start, hit });
+    const hit = [], mins = []; M.far.forEach((c, i) => { if (time[c] <= 60) { hit.push(i); mins.push(time[c]); } });
+    postMessage({ type, id, start, hit, mins, area: area() });
   }
 };
 load().catch(() => postMessage({ type: 'failed' }));
