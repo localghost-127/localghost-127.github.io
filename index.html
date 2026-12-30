@@ -11,31 +11,71 @@
 <meta name="theme-color" content="#12181b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Syed M. Abubakar">
-<meta property="og:image" content="https://localghost-127.github.io/assets/og.png?v=3">
+<meta property="og:image" content="https://localghost-127.github.io/assets/og.png?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Map of Sindh in dots. 915,000 people live more than an hour from a hospital.">
+<meta property="og:image:alt" content="The 2022 flood around Dadu, Sindh, drawn in dots from satellite radar.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://localghost-127.github.io/assets/og.png?v=3">
+<meta name="twitter:image" content="https://localghost-127.github.io/assets/og.png?v=4">
 <meta property="og:title" content="Syed M. Abubakar · localghost-127">
 <meta property="og:description" content="I use satellites, code and maths to study land, water and cities in Pakistan: what floods, what gets built over, and who lives too far from a hospital.">
 <meta property="og:url" content="https://localghost-127.github.io/">
 <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=17">
+<link rel="stylesheet" href="assets/orbit.css?v=5">
+<link rel="stylesheet" href="assets/moments.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <canvas id="ambient" aria-hidden="true"></canvas>
-<div class="term">
+<div class="o-track">
+<section class="orbit" id="orbit" aria-label="Living map: the 2022 flood in Dadu, then travel time to a hospital in all of Sindh">
+  <canvas aria-hidden="true"></canvas>
+  <p class="o-mark" data-at="0.518,0.160" aria-hidden="true"><span>Mehar</span></p>
+  <p class="o-mark" data-at="0.480,0.483" aria-hidden="true"><span>Dadu</span></p>
+  <p class="o-mark" data-at="0.337,0.511" aria-hidden="true"><span>Johi</span></p>
+  <p class="o-mark area" data-at="0.225,0.775" aria-hidden="true"><span>Manchar Lake</span></p>
+  <p class="o-mark" data-geo="24.86,67.01" aria-hidden="true"><span>Karachi</span></p>
+  <p class="o-mark" data-geo="25.396,68.377" aria-hidden="true"><span>Hyderabad</span></p>
+  <p class="o-mark" data-geo="27.705,68.857" aria-hidden="true"><span>Sukkur</span></p>
+  <p class="o-mark" data-geo="26.73,67.775" aria-hidden="true"><span>Dadu</span></p>
+  <p class="o-mark" data-geo="24.74,69.8" aria-hidden="true"><span>Mithi</span></p>
+  <div class="o-pins" aria-hidden="true"></div>
+  <p class="o-tip" hidden></p>
+  <p class="o-scale" aria-hidden="true">20 km<i></i></p>
+  <div class="o-in">
   <header class="bar">
     <span class="host">syed@<b>localghost-127</b>:~</span>
     <nav><a href="#work">Work</a><a href="#writing">Writing</a><a href="assets/Syed_M_Abubakar_CV.pdf">CV</a><a href="#contact">Contact</a></nav>
   </header>
+    <div class="o-words">
+      <h1>Syed M. Abubakar</h1>
+      <p class="o-line">I use satellites, code and maths to study land, water and cities in Pakistan.</p>
+      <div class="o-panel">
+        <p class="o-now"><span class="o-day">1 Jul to 12 Jul 2022</span><span><b class="o-km">50</b> km² under water</span></p>
+        <p class="o-people">About <b class="o-who">11,000</b> people lived in the flooded areas</p>
+        <div class="o-time"><div class="o-bars" aria-hidden="true"></div><input type="range" id="orbit-time" min="0" max="14" step="0.01" value="0" aria-label="Move through the 2022 flood"></div>
+        <p class="o-src">The real 2022 flood around Dadu, mapped from Sentinel-1 radar. Only the clouds are drawn. <a href="projects/sindh-floods-2022/">How I mapped it</a></p>
+      </div>
+    </div>
+    <div class="o-words o-mid"><p class="o-big">That was one district.<br>This is all of Sindh.</p></div>
+    <div class="o-words o-build">
+      <h2>Where would you build five more hospitals?</h2>
+      <div class="o-panel">
+        <p class="o-out">915,000</p>
+        <p class="o-say" role="status">people live more than an hour from a hospital.</p>
+        <p class="o-acts"><button type="button" class="o-mine">Show my best five</button><button type="button" class="o-again" hidden>Start again</button><a href="hospital-map/#build">Open the full map</a></p>
+      </div>
+    </div>
+  </div>
+  <p class="o-hint">You’re the radar.<br>Move across the clouds.<br>Scroll to pull back.</p>
+</section>
+</div>
+<div class="term">
 
   <p class="cmd"><b>~ $</b> <span class="typed" data-type="whoami">whoami</span></p>
-  <h1 class="reveal">Syed M. Abubakar</h1>
   <section class="hero reveal">
     <div>
-      <p class="lede">I use satellites, code and maths to study land, water and cities in Pakistan: what floods, what gets built over, and who lives too far from a hospital. I also build web apps, write and teach.</p>
+      <p class="lede">I map what floods, what gets built over, and who lives too far from a hospital. I also build web apps, write and teach.</p>
       <p class="hire">Need a map, some satellite data analysed, or a web tool built? <a href="mailto:syedmabubakar0@gmail.com">Email me</a>. I’m open to remote work and research roles.</p>
       <dl class="stat">
         <dt>based</dt><dd>Islamabad, Pakistan</dd>
@@ -48,6 +88,7 @@
     </figure>
   </section>
 
+  <div class="o-plain">
   <h2 class="head lead-q">Where would you build five more hospitals?</h2>
   <section class="play" aria-label="Live hospital map">
     <a class="play-map" href="hospital-map/#build" tabindex="-1" aria-hidden="true"><canvas id="sindh"></canvas><span class="play-count"><b id="count">+0</b>more people<br>within an hour</span></a>
@@ -58,6 +99,7 @@
       <p><a class="try-it" href="hospital-map/#build">Try the map</a></p>
     </div>
   </section>
+  </div>
 
   <h2 class="head" id="work">Work</h2>
   <div class="plates">
@@ -71,26 +113,55 @@
       <h3 class="name">Who in Sindh lives too far from a hospital?</h3>
       <span class="desc">Mostly people in the Thar desert and the Indus delta. Five new hospitals, in the right places, would put <b class="hot">365,000 more people</b> within an hour.</span>
       <span class="with">Live map, routing, optimisation</span></a>
-    <a class="entry" href="projects/flood-uncertainty/">
-      <span class="thumbwrap"><img class="thumb" src="assets/img/plates/uncertainty.jpg" alt="Flood map with the pixels it is unsure about in orange" width="1200" height="800"><canvas aria-hidden="true"></canvas></span>
-      <h3 class="name">Does a flood map know when it’s wrong?</h3>
-      <span class="desc">Only partly. Its 90% promise held overall, but on flood water it was right just <b class="hot">68%</b> of the time. A paper is in the works.</span>
-      <span class="with">Statistics, deep learning</span></a>
-    <a class="entry" href="projects/concrete-frontier/">
-      <span class="thumbwrap"><img class="thumb" src="assets/img/plates/concrete.jpg" alt="Map of open land around Islamabad and Rawalpindi that became built-up" width="1200" height="800"><canvas aria-hidden="true"></canvas></span>
-      <h3 class="name">How much farmland has Islamabad built over?</h3>
-      <span class="desc">Less than one popular satellite map says. Of 25 places it marked as newly built up, <b class="hot">only 5</b> had really gone from open land to buildings.</span>
-      <span class="with">Land cover, image checks</span></a>
-    <a class="entry" href="projects/mountain-lakes-2019-2025/">
-      <span class="thumbwrap"><img class="thumb" src="assets/img/plates/lakes.jpg" alt="Bar chart of total mountain lake area from 2019 to 2025" width="1200" height="800"><canvas aria-hidden="true"></canvas></span>
-      <h3 class="name">Are northern Pakistan’s mountain lakes growing?</h3>
-      <span class="desc">Not as a whole. Over seven summers I could test 363 of them for a trend: <b class="hot">7 grew steadily and 1 shrank</b>.</span>
-      <span class="with">Satellite images, trend tests</span></a>
-    <a class="entry wide" href="projects/checked-guarantees/">
-      <span class="thumbwrap"><img class="thumb" src="assets/img/plates/proofs.jpg" alt="A theorem written in Lean" width="1200" height="800"><canvas aria-hidden="true"></canvas></span>
-      <span class="words"><h3 class="name">Can a computer check my proofs?</h3>
-      <span class="desc">Yes, both of them, line by line. It also caught <b class="hot">a real mistake</b> in how I had described the flood result.</span>
-      <span class="with">Lean 4, maths</span></span></a>
+    <div class="entry try">
+      <noscript><span class="thumbwrap"><img class="thumb" src="assets/img/plates/uncertainty.jpg" alt="Flood map with the pixels it is unsure about in orange" width="1200" height="800"></span></noscript>
+      <div class="toy" id="toy-doubt">
+        <canvas role="img" aria-label="Flood map of part of Dadu district in dots"></canvas>
+        <p class="t-say" role="status"></p>
+        <p class="t-acts"><button type="button" data-yes>I believe it</button><button type="button" data-no>I don’t</button><button type="button" data-next hidden>Next spot</button></p>
+      </div>
+      <h3 class="name"><a href="projects/flood-uncertainty/">Does a flood map know when it’s wrong?</a></h3>
+      <p class="desc">Only partly. Its 90% promise held overall, but on flood water it was right just <b class="hot">68%</b> of the time. A paper is in the works.</p>
+      <p class="with">Statistics, deep learning <a class="more" href="projects/flood-uncertainty/">Read the project</a></p>
+    </div>
+    <div class="entry try">
+      <noscript><span class="thumbwrap"><img class="thumb" src="assets/img/plates/concrete.jpg" alt="Map of open land around Islamabad and Rawalpindi that became built-up" width="1200" height="800"></span></noscript>
+      <div class="toy" id="toy-city">
+        <canvas role="img" aria-label="Map of built-up land around Islamabad in dots, with 25 places to check"></canvas>
+        <p class="t-say" role="status">The satellite map says all 25 of these places were newly built on. Tap one to see what dated photos show.</p>
+        <p class="t-acts"><button type="button" data-one>Check one</button><button type="button" data-all class="soft">Check all 25</button></p>
+      </div>
+      <h3 class="name"><a href="projects/concrete-frontier/">How much farmland has Islamabad built over?</a></h3>
+      <p class="desc">Less than one popular satellite map says. Of 25 places it marked as newly built up, <b class="hot">only 5</b> had really gone from open land to buildings.</p>
+      <p class="with">Land cover, image checks <a class="more" href="projects/concrete-frontier/">Read the project</a></p>
+    </div>
+    <div class="entry try">
+      <noscript><span class="thumbwrap"><img class="thumb" src="assets/img/plates/lakes.jpg" alt="Bar chart of total mountain lake area from 2019 to 2025" width="1200" height="800"></span></noscript>
+      <div class="toy" id="toy-lakes">
+        <canvas role="img" aria-label="363 mountain lakes in northern Pakistan, sized by their area each summer from 2019 to 2025"></canvas>
+        <p class="t-say" role="status">Each dot is one of 363 lakes, sized by its area each summer. <b>Plenty of them seem to grow or shrink.</b></p>
+        <p class="t-acts"><button type="button" data-step class="soft" aria-pressed="true">All</button><button type="button" data-step class="soft" aria-pressed="false">Seem to change</button><button type="button" data-step class="soft" aria-pressed="false">Really change</button></p>
+      </div>
+      <h3 class="name"><a href="projects/mountain-lakes-2019-2025/">Are northern Pakistan’s mountain lakes growing?</a></h3>
+      <p class="desc">Not as a whole. Over seven summers I could test 363 of them for a trend: <b class="hot">7 grew steadily and 1 shrank</b>.</p>
+      <p class="with">Satellite images, trend tests <a class="more" href="projects/mountain-lakes-2019-2025/">Read the project</a></p>
+    </div>
+    <div class="entry try wide">
+      <noscript><span class="thumbwrap"><img class="thumb" src="assets/img/plates/proofs.jpg" alt="A theorem written in Lean" width="1200" height="800"></span></noscript>
+      <div class="toy" id="toy-proof">
+        <ol class="p-lines">
+          <li><button type="button" class="p-line">My calibration examples are a random split of one fixed pool.</button></li>
+          <li><button type="button" class="p-line">So shuffling them changes nothing.</button></li>
+          <li><button type="button" class="p-line">So the right answer is in the set at least 90% of the time.</button></li>
+          <li><button type="button" class="p-line">So the examples are independent, which tells me how much that 90% can vary.</button></li>
+        </ol>
+        <p class="t-say" role="status">My notes for the flood maps, in plain words. One line is wrong. Which one?</p>
+        <p class="t-acts"><button type="button" data-again class="soft" hidden>Try again</button></p>
+      </div>
+      <div class="words"><h3 class="name"><a href="projects/checked-guarantees/">Can a computer check my proofs?</a></h3>
+      <p class="desc">Yes, both of them, line by line. It also caught <b class="hot">a real mistake</b> in how I had described the flood result.</p>
+      <p class="with">Lean 4, maths <a class="more" href="projects/checked-guarantees/">Read the project</a></p></div>
+    </div>
   </div>
   <p class="out dim soon">In progress: 93 hand-labelled flood images from Sindh, a flood report for a single district, rice area in Punjab, and fairer tests for models of the Indus.</p>
 
@@ -113,5 +184,8 @@
 </div>
 <script src="assets/dots.js?v=10"></script>
 <script src="assets/site.js?v=21"></script>
+<script src="assets/orbit.js?v=4"></script>
+<script src="assets/moments-data.js?v=1"></script>
+<script src="assets/moments.js?v=1"></script>
 </body>
 </html>
